@@ -7,7 +7,7 @@ step in properly enforcing coding standards throughout the project.
 
 # Table of Contents
 
-1 .FILE FORMATTING
+1. FILE FORMATTING
 2.	CODE STYLING
 2.1		Code styling for PHP and JavaScript
 2.2		Code styling for CSS

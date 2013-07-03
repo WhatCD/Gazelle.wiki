@@ -5,10 +5,9 @@ NOTE: The standards defined in this document will likely differ from
 what is actually seen in the Gazelle code. This document is the first
 step in properly enforcing coding standards throughout the project.
 
+# Table of Contents
 
-== TABLE OF CONTENTS ==
-
-1.	FILE FORMATTING
+1 .FILE FORMATTING
 2.	CODE STYLING
 2.1		Code styling for PHP and JavaScript
 2.2		Code styling for CSS

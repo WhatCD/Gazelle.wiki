@@ -2,3 +2,4 @@ Welcome to the Gazelle wiki!
 
 * [[Coding Standards]]
 * [[Gazelle installation on Gentoo Linux]]
+* [[JSON API Documentation]]

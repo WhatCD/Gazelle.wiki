@@ -555,6 +555,7 @@ If no arguments are specified then the most recent requests are shown.
 `ajax.php?action=browse&searchstr=<Search Term>`
 
 **Arguments:**
+
 `searchstr` - string to search for
 
 `page` - page to display (default: 1)
@@ -706,7 +707,7 @@ If no arguments are specified then the most recent requests are shown.
 
 **Arguments:**
 
-    `showunread` - 1 to show only unread, 0 for all subscriptions (default: 1)
+`showunread` - 1 to show only unread, 0 for all subscriptions (default: 1)
 
 **Response format:**
 
@@ -1335,6 +1336,7 @@ If no arguments are specified then the most recent requests are shown.
 **Arguments**
 
 `id` - id of artist
+
 `limit` - maximum number of results to return (fewer might be returned)
 
 **Response format:**

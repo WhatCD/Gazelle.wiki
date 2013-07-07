@@ -1,5 +1,3 @@
-# JSON API
-
 The JSON API provides an easily parseable interface to What.CD. The API comes standard in public Gazelle and works out of the box. Below is the list of information available, then arguments that can be passed to it, and the format of the results. 
 
 You must be logged in to use the API, this is done by sending a POST request to `http://what.cd/login.php` with `username` and `password` and storing a cookie to be used to access the rest of the API. 

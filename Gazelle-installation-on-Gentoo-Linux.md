@@ -390,11 +390,11 @@ Set the following variables according to the instructions:
 `crontab -e`
 Set the following as contents for the file:
 
-`
-0,15,30,45  *  *   *    *       /usr/bin/php /var/www/localhost/schedule.php SCHEDULE_KEY >> /root/schedule.log
-10,25,40,55 *  *   *    *       /usr/bin/php /var/www/localhost/peerupdate.php SCHEDULE_KEY >> /root/peerupdate.log
-*           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta
-5           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all`
+
+    0,15,30,45  *  *   *    *       /usr/bin/php /var/www/localhost/schedule.php SCHEDULE_KEY >> /root/schedule.log
+    10,25,40,55 *  *   *    *       /usr/bin/php /var/www/localhost/peerupdate.php SCHEDULE_KEY >> /root/peerupdate.log
+    *           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta
+    5           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all
 
 
 

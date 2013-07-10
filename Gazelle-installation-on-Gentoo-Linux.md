@@ -17,34 +17,34 @@ Grab one of the packages [available here](https://www.virtualbox.org/wiki/Downlo
 ## Configuring your virtual machine ##
 
 ###Step 1. Click "New"###
-![](https://whatimg.com/i/j0gneu.png)
+![](http://i.imgur.com/kcUEyMk.png)
 
 ### Step 2. Select a name and operating system ###
-![](https://whatimg.com/i/2f1w5n.png)
+![](http://i.imgur.com/WlQGRpR.png)
 
 ### Step 3. Select the memory size ###
 I'm choosing a little more than the recommended amount, since we'll be needing to allocate some RAM for Memcached. You can choose to allocate more RAM if you've got more in your PC: it'll make a lot of things a little faster, especially compiling stuff. We'll be doing a lot of that soon. 
 
-![](https://whatimg.com/i/qxwh2o.png)
+![](http://i.imgur.com/knMYuck.png)
 
 ### Step 4. Create a new virtual hard drive ###
 You can use an existing one if you want, but this guide will assume you've got a blank slate. 
-![](https://whatimg.com/i/bix4ce.png)
+![](http://i.imgur.com/Jtx2T8Y.png)
 Most of the defaults are fine.
 
 #### Step 4 a. Select disk size ####
 I'm choosing a little more disk size than the bare minimum of 8 GB suggested by VirtualBox. 
-![](https://whatimg.com/i/ddusso.png)
+![](http://i.imgur.com/0wXUyt9.png)
 
 ### Step 5. All done configuring ###
 It now should look somewhat similar to this image:
-![](https://whatimg.com/i/mkcing.png)
+![](http://i.imgur.com/cT7B5nI.png)
 
 ### Step 6. Launch the virtual machine ###
 
 It'll prompt you about mouse capturing, and then launch the inital setup wizard. Select the Gentoo ISO you downloaded.
 
-![](https://whatimg.com/i/vb3nkh.png)
+![](http://i.imgur.com/lHaSjjv.png)
 
 # Installing Gentoo Linux #
 
@@ -54,7 +54,7 @@ After you've launched your (virtual) machine the Gentoo Linux LiveCD will be boo
 
 After booting it will drop you into this shell:
 
-![](https://whatimg.com/i/djwpfy.png)
+![](http://i.imgur.com/RbnkFFN.png)
 
 Let's get started! We'll be doing a quick and dirty installation, skipping most of the configuration specifics. 
 

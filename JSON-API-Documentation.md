@@ -1280,6 +1280,34 @@ If no arguments are specified then the most recent requests are shown.
       }
     }
 
+## Collages
+
+**URL:**
+`ajax.php?action=collage&id=<Collage Id>`
+
+**Arguments:**
+
+`id` - collage's id
+
+**Response format:**
+
+    {
+      "status": "success",
+      "response": {
+        "id": 32,
+        "name": "Ninja Tune",
+        "description": "<div style=\"text-align: center;\"><img class=\"scale_image\" onclick=\"lightbox.init(this,500);\" alt=\"http:\/\/i33.tinypic.com\/16h6pox.gif\" src=\"http:\/\/i33.tinypic.com\/16h6pox.gif\" \/><br \/>\r\n<br \/>\r\nNinja Tune is a London-based independent record label started in 1991 by DJs Matt Black and Jonathan More, better known as Coldcut, with a strong leaning towards electronic, abstract hip hop, instrumental hip hop, nu jazz, drum and bass, and chillout music.<br \/>\r\n<br \/>\r\nThe label has developed a number of DJs, producers, and live acts. Ninja Tune&#39;s sister imprints, Ntone (now defunct) and Big Dada, specialise in experimental electronic music and hip-hop, respectively. The label has a satellite office in Montreal, Quebec, owned and managed by Jeff Waye.<br \/>\r\n______________________<br \/>\r\n<br \/>\r\nSee also<br \/>\r\n<a href=\"\/collages.php?id=7888\">Big Dada Recordings<\/a><br \/>\r\n<a href=\"\/collages.php?id=7540\">Counter Records<\/a><br \/>\r\n<a href=\"\/collages.php?id=7526\">Ntone<\/a><br \/>\r\n<a href=\"\/collages.php?id=10777\">Motion Audio<\/a><\/div>",
+        "creatorID": 30471,
+        "deleted": false,
+        "collageCategoryID": 4,
+        "locked": false,
+        "categoryID": 0,
+        "maxGroups": 0,
+        "maxGroupsPerUser": 0,
+        "hasBookmarked": false
+      }
+    }
+
 ## Notifications 
 
 **URL:**

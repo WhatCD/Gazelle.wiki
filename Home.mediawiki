@@ -4,3 +4,4 @@ Welcome to the Gazelle wiki!
 * [[Gazelle installation on Gentoo Linux]]
 * [[JSON API Documentation]]
 * [[Gazelle Sitebots]]
+* [[Gazelle development using Vagrant]]

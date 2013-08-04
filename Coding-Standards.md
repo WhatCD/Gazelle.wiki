@@ -20,7 +20,8 @@ step in properly enforcing coding standards throughout the project.
     5. Miscellaneous names
 4. COMMENTS
 5. USER INTERFACE
-6. EXAMPLES
+6. MODEL VIEW DESIGN
+7. EXAMPLES
     1. PHP examples
     2. CSS examples
     3. SQL examples
@@ -49,10 +50,11 @@ step in properly enforcing coding standards throughout the project.
 3.5		Miscellaneous names
 4.	COMMENTS
 5.	USER INTERFACE
-6.	EXAMPLES
-6.1		PHP examples
-6.2		CSS examples
-6.3		SQL examples
+6.	MODEL VIEW DESIGN1
+7.	EXAMPLES
+7.1		PHP examples
+7.2		CSS examples
+7.3		SQL examples
 
 
 # FILE FORMATTING
@@ -209,6 +211,128 @@ for the most likely issues to encounter in web design:
 * http://msdn.microsoft.com/en-us/library/windows/desktop/aa511488.aspx
 * http://msdn.microsoft.com/en-us/library/windows/desktop/aa511494.aspx
 
+# MODEL VIEW DESIGN
+
+All new additions to Gazelle should follow this Model + View design pattern. Current code in Gazelle will be refactored to coincide with this pattern.
+
+For this explanation we shall use labels' code as an example. Complex pages should be split up into 3 files, the model (classes/labels.class.php) this handles all the data fetching and manipulations via function calls dedicated to each portion. The view (classes/labelsview.class.php) this class only contains static functions whose sole purpose is to render received data as html. Each function that renders html has a name that begins with "render_". Try to limit uses of extra DB queries within these functions and instead rely on the data passed within arguments to contain all the information you need. The last file is sections/labels.php, this ties everything together. It instantiates the model, creates a skeleton html layout, and calls the necessary functions in the view to render data. 
+
+For less complex pages, such as edit and take_edit, the MV design is not necessary as long as the DB/Cache and data logic is separated from the html. DO NOT mix queries with html; by the time you begin rendering html all your data should already be prepared. For the take_* files, if you find that code is being reused, then make it a static function in the model. 
+
+Our goal is to have simple, reusable, and easily extendable code. 
+
+The following 3 code samples demonstrate what the Model View design should look like. 
+
+	class Label {
+	    private $LabelID;
+	    private $LabelInfo;
+
+	    function __construct($LabelID, $Load = true) {
+	        $this->LabelID = $LabelID;
+	        if ($Load) {
+	            $this->get_info();
+	            $this->get_torrent_list();
+	        }
+	    }
+
+	    public function get_info() {
+	        if (!isset($LabelInfo)) {
+	            G::$DB->query("SELECT
+	                            l.ID, l.Name, w.Body, w.Image, l.ParentID
+	                        FROM labels AS l
+	                        LEFT JOIN wiki_labels AS w ON l.ID = w.ID
+	                        WHERE l.ID = '$this->LabelID'");
+	            if (G::$DB->record_count() == 0) {
+	                error(404);
+	            }
+	            $this->LabelInfo = G::$DB->next_record(MYSQLI_ASSOC);
+	            $this->ParentLabelID = $this->LabelInfo['ParentID'];
+	            $this->load_child_labels();
+	        }
+	        return $this->LabelInfo;
+	    }
+	}
+
+***
+
+	<?
+
+	class LabelView {
+		public static function render_title($LabelName) { ?>
+			<h2>
+				<?=display_str($LabelName)?>
+			</h2>
+	<?	}
+
+		public static function render_linkbox($LabelID) {?>
+	        <div class="linkbox">
+	<?			View::render_bookmark_link('label', $LabelID); ?>
+	            <a href="labels.php?action=edit&id=<?=$LabelID?>">[Edit]</a>
+	        </div>
+	<?	}
+
+		public static function render_image($Image, $Name) {
+			if ($Image) { ?>
+				<div class="box box_image">
+					<div class="head"><strong><?=$Name?></strong></div>
+					<div style="text-align: center; padding: 10px 0px;">
+						<img style="max-width: 220px;" src="<?=ImageTools::process($Image, true)?>" alt="<?=$Name?>" onclick="lightbox.init('<?=ImageTools::process($Image)?>', 220);" />
+					</div>
+				</div>
+	<?		}
+		}
+
+		public static function render_stats($Stats) { ?>
+			<div class="box box_info box_statistics_label">
+			    <div class="head">
+			        <strong>Statistics</strong>
+			    </div>
+			    <ul class="stats nobullet">
+			        <li>Artists: <?=$Stats['Artists']?></li>
+			        <li>Groups: <?=$Stats['Groups']?></li>
+			        <li>Torrents: <?=$Stats['Torrents']?></li>
+			    </ul>
+			</div>
+	<?	}
+
+	}
+
+***
+
+	$LabelID = (int) $_GET['id'];
+	if (!is_number($LabelID)) {
+		error(404);
+	}
+
+	$Label = new Label($LabelID);
+	View::show_header($Label->get_info()['Name'], 'browse,musicbrainz');
+	?>
+	<div class="thin">
+	    <div class="header">
+	<?
+	        LabelView::render_title($Label->get_info()['Name']);
+	        LabelView::render_linkbox($LabelID);
+	?>
+	    </div>
+	    <div class="sidebar">
+	<?
+	        LabelView::render_image($Label->get_info()['Image'], $Label->get_info()['Name']);
+	        LabelView::render_label_tree($LabelID, $Label->get_info()['Name'], $Label->get_parent_label_id(), $Label->get_parent_label_name(), $Label->get_child_labels());
+	        LabelView::render_add_child($LabelID);
+	        LabelView::render_stats($Label->get_stats());
+	?>
+	    </div>
+	    <div class="main_column">
+	<?
+	        TorrentsView::render_torrent_list($Label->get_torrent_list());
+	        View::render_info('Label', $Label->get_info()['Body']);
+	?>
+	    </div>
+	</div>
+	<?
+	View::show_footer();
+	?>
+	
 
 # EXAMPLES
 

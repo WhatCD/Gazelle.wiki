@@ -249,7 +249,7 @@ Run the following commands:
 
     emerge grub
     mkdir /boot/grub2
-    grub2-mkimage -o /boot/grub2/grub.cfg
+    grub2-mkconfig -o /boot/grub2/grub.cfg
     grub2-install /dev/sda
 
 ### Reboot ###

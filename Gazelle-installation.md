@@ -297,7 +297,7 @@ Time to make some coffee.
     rc-update php-fpm default
     rc-update mysql default`
 
-### Configure nginx ### 
+### Configure nginx
 
     nano -w /etc/nginx/nginx.conf
 
@@ -310,6 +310,8 @@ Make sure the `server` section looks like this:
                 error_log /var/log/nginx/localhost.error_log info;
  
                 root /var/www/localhost/;
+
+                index index.php index.html;
  
                 location ~ .php$ {
                         fastcgi_pass 127.0.0.1:9000;
@@ -317,11 +319,7 @@ Make sure the `server` section looks like this:
                 }
         }
 
-So remove the `listen 127.0.0.1;` line and add the `location` section.
-
-Also change the `index index.html` line:
-
-    index index.html index.php;
+So remove the `listen 127.0.0.1;` line and add the `location` section and `index` line.
 
 ### Configure php ### 
 

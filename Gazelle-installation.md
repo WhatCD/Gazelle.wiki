@@ -140,7 +140,7 @@ This is loosely based on [this chapter of the Gentoo Handbook](http://www.gentoo
 
 ### Getting into the chrooted environment ###
 **Execute the following commands, following the instructions mirrorselect provides:**
-`mirrorselect -i -o >> /mnt/gentoo/etc/portage/make.conf
+mirrorselect -i -o >> /mnt/gentoo/etc/portage/make.conf 
 mirrorselect -r -i -o >> /mnt/gentoo/etc/portage/make.conf`
 
 **Copy the `/etc/resolv.conf` file:**
@@ -172,7 +172,7 @@ Just **type the following** and get installing portage over with:
 **Setting the proper USE flags:**
 We're now going to open `/etc/portage/make.conf` and set the USE flags we're going to build our system with. These settings help building packages with the proper options.
 
-1. `nano -w /etc/portage/make.conf`
+1. nano -w /etc/portage/make.conf`
 2. Browse to the line that says `#USE="X gtk gnome -alsa"`
 3. Add the following line below it: `USE="-X -gtk -gnome -qt4 -kde bash-completion crypt bcmath php mysql mysqli"
 
@@ -247,9 +247,8 @@ Run the following command:
 
 Run the following commands:
 
-    emerge grub
-    mkdir /boot/grub2
-    grub2-mkconfig -o /boot/grub2/grub.cfg
+    emerge grub:2
+    grub2-mkconfig -o /boot/grub/grub.cfg
     grub2-install /dev/sda
 
 ### Reboot ###

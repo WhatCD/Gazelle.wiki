@@ -121,7 +121,7 @@ Follow the instructions in [the Gentoo Handbook, Using a Stage from the Internet
 ### Step 3 c. Setting compile options ###
 Type the following in your shell: 
 
-    cp /mnt/gentoo/usr/share/portage/config/make.conf.example /mnt/gentoo/etc/portage/make.conf 
+    `cp /mnt/gentoo/usr/share/portage/config/make.conf.example /mnt/gentoo/etc/portage/make.conf 
     nano -w /mnt/gentoo/etc/portage/make.conf`
 
 Navigate the file until you find the `CFLAGS` and `CXXFLAGS` settings. Read the documentation available there, but the following should be sane settings for most people:

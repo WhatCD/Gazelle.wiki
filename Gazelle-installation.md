@@ -248,8 +248,9 @@ Run the following command:
 Run the following commands:
 
     emerge grub:2
-    grub2-mkconfig -o /boot/grub/grub.cfg
     grub2-install /dev/sda
+    grub2-mkconfig -o /boot/grub/grub.cfg
+   
 
 ### Reboot ###
 Congratulations! You're done. Reboot the system:

@@ -3,7 +3,11 @@ the tutorials on the gazelle site are a little dated and not functioning.
 
 First we will install the software and dependencies we need:
 
-     sudo apt-get install build-essential gcc wget subversion automake libtool make g++ -f mysql-server mysql-client libmysqlclient15-dev zlib1g-dev libpng-dev libmcrypt-dev libxml2-dev libevent-dev libmysqld-dev apache2 php5 php-soap php-pear memcached sphinxsearch gcc build-essential binutils libmysql++-dev g++ libev-dev php5-memcache php5-curl git
+     sudo apt-get install build-essential gcc wget subversion automake libtool \
+     make g++ -f mysql-server mysql-client libmysqlclient15-dev zlib1g-dev libpng-dev \
+     libmcrypt-dev libxml2-dev libevent-dev libmysqld-dev apache2 php5 php-soap php-pear \
+     memcached sphinxsearch gcc build-essential binutils libmysql++-dev g++ \
+     libev-dev php5-memcache php5-curl git
 
 If you want to be able to manipulate your MySQL databases via webGUI install:
 

@@ -40,15 +40,17 @@ Change your site details and ports and fill in the encryption keys.
 
 Now its time to get Ocelot:
 
-`sudo mkdir /ocelot
-cd /ocelot`
+```
+sudo mkdir /ocelot
+cd /ocelot
 
-`sudo wget https://what.cd/ocelot-0.6.tar.bz2
+sudo wget https://what.cd/ocelot-0.6.tar.bz2
 sudo tar -xvf ocelot*
 sudo cp -r src/* /ocelot
 
 sudo cp config.cpp.template config.cpp
-sudo nano config.cpp`
+sudo nano config.cpp
+```
 
 *note: edit your MySQL details accordingly in config.cpp and change the port to 2710 if you left it as the default in config.php
 

@@ -43,7 +43,7 @@ Now its time to get Ocelot:
 `sudo mkdir /ocelot
 cd /ocelot`
 
-`sudo wget http://what.cd/ocelot-0.5.1.tar.bz2
+`sudo wget https://what.cd/ocelot-0.6.tar.bz2
 sudo tar -xvf ocelot*
 sudo cp -r src/* /ocelot
 

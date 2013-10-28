@@ -56,17 +56,21 @@ sudo nano config.cpp
 
 Now to compile and install Ocelot, for some reason mysql-lib isn't where it is expected to be so that is why there are extra options with configure:
 
-`sudo ./configure --with-mysql-lib=/usr/lib/x86_64-linux-gnu/
+```
+sudo ./configure --with-mysql-lib=/usr/lib/x86_64-linux-gnu/
 sudo make
-sudo make install`
+sudo make install
+```
 
 Now we need to configure sphinx for searching:
+```
     sudo cp /var/www/sphinx.conf /var/www/sphinx.conf.bak
     sudo nano /var/www/sphinx.conf
     sudo cp /var/www/sphinx.conf /etc/sphinxsearch/
     sudo mkdir -p /var/data/sphinx/delta
     sudo mkdir -p /var/log/searchd
     sudo indexer -c /etc/sphinxsearch/sphinx.conf --all
+```
 
 *note make sure you update the MySQL details in `sphinx.conf` and change `/var/run/mysql/mysql.sock` to `/var/run/mysqld/mysqld.sock`
 
@@ -93,12 +97,14 @@ Lastly, we will make a bash script to start the things we need and we won't have
 
 and paste in:
 
-`#!/bin/bash
+```
+#!/bin/bash
 memcached -d -m 512 -s /var/run/memcached.sock -a 0777 -t16 -C -u ubuntu
 searchd
-ocelot`
+ocelot
+```
 
-Press Ctrl+X and select Yes.
+Press `Ctrl+X` and select Yes.
 
 now make the script executable:
 

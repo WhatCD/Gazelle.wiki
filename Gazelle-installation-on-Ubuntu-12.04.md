@@ -4,55 +4,51 @@ Installing Gazelle on Ubuntu 12.04
 ###Install the software and dependencies###
 
 **Packages for Gazelle:**
-```
-sudo apt-get mysql-server mysql-client libmysql++-dev libmysqld-dev \
-libpng-dev libmcrypt-dev libxml2-dev memcached sphinxsearch binutils libev-dev git nginx
-```
+
+    sudo apt-get mysql-server mysql-client libmysql++-dev libmysqld-dev \
+    libpng-dev libmcrypt-dev libxml2-dev memcached sphinxsearch binutils libev-dev git nginx
 
 **Install PHP 5.4:**
-```
-sudo apt-get install python-software-properties
-sudo add-apt-repository ppa:ondrej/php5-oldstable
-sudo apt-get update
-sudo apt-get install php5-fpm php-soap php-pear php5-memcache php5-curl php5-mysql php5-mcrypt php5-gd
-```
+
+    sudo apt-get install python-software-properties
+    sudo add-apt-repository ppa:ondrej/php5-oldstable
+    sudo apt-get update
+    sudo apt-get install php5-fpm php-soap php-pear php5-memcache php5-curl php5-mysql php5-mcrypt php5-gd
 
 **Packages for Ocelot**
-```
-sudo apt-get install build-essential automake libtool libboost-all-dev
-```
+
+`sudo apt-get install build-essential automake libtool libboost-all-dev`
 
 ###Configure Nginx###
 
-```sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak```
-
-```sudo nano /etc/nginx/sites-available/default```
+    sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak
+    sudo nano /etc/nginx/sites-available/default
 
 Copy and paste the following:
-```
-server {
-        root /var/www;
-        index index.php;
 
-        server_name localhost;
+    server {
+            root /var/www;
+            index index.php;
+    
+            server_name localhost;
+    
+            location / {
+                    try_files $uri $uri/ /index.php;
+            }
+    
+            location ~ \.php$ {
+                    fastcgi_split_path_info ^(.+\.php)(/.+)$;
+                    fastcgi_pass unix:/var/run/php5-fpm.sock;
+                    fastcgi_index index.php;
+                    include fastcgi_params;
+            }
+    }
 
-        location / {
-                try_files $uri $uri/ /index.php;
-        }
-
-        location ~ \.php$ {
-                fastcgi_split_path_info ^(.+\.php)(/.+)$;
-                fastcgi_pass unix:/var/run/php5-fpm.sock;
-                fastcgi_index index.php;
-                include fastcgi_params;
-        }
-}
-```
-Press ```Ctrl+X``` and select Yes.
+Press `Ctrl+X` and select Yes.
 
 Restart Nginx:
 
-```sudo service nginx restart```
+`sudo service nginx restart`
 
 ###Configure Gazelle###
 

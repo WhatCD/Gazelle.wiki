@@ -1,7 +1,7 @@
 Welcome to the Gazelle wiki!
 
 * [[Coding Standards]]
-* [[Gazelle installation]]
+* [[Gazelle installation on Gentoo]]
 * [[JSON API Documentation]]
 * [[Gazelle Sitebots]]
 * [[Gazelle development using Vagrant]]

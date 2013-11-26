@@ -1,7 +1,7 @@
 Welcome to the Gazelle wiki!
 
 * [[Coding Standards]]
-* [[Gazelle installation on Gentoo]]
+* [[Gazelle installation]]
 * [[Gazelle installation on Ubuntu 12.04]]
 * [[JSON API Documentation]]
 * [[Gazelle Sitebots]]

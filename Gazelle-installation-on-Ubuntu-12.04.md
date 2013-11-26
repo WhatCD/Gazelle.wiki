@@ -53,57 +53,55 @@ Restart Nginx:
 ###Configure Gazelle###
 
 **Get Gazelle:**
-```
-git clone https://github.com/WhatCD/Gazelle.git
-sudo cp -r gazelle/* /var/www
-```
+
+    git clone https://github.com/WhatCD/Gazelle.git
+    sudo cp -r gazelle/* /var/www
 
 **Import starter database**
-```
-mysql -u root -p < /var/www/gazelle.sql
-```
+
+`mysql -u root -p < /var/www/gazelle.sql`
+
 Note: This will ask for the password entered earlier when the MySQL package was installed.
 
 **Edit site configuration file**
-```
-sudo cp /var/www/classes/config.template /var/www/classes/config.php
-sudo nano /var/www/classes/config.php
-```
+
+    sudo cp /var/www/classes/config.template /var/www/classes/config.php
+    sudo nano /var/www/classes/config.php
+
 Note: Fill in everything minus IRC otherwise browsers will show a blank white page error.
 
-Change ```/var/run/mysqld/mysql.sock``` to ```/var/run/mysqld/mysqld.sock```
+Change `/var/run/mysqld/mysql.sock` to `/var/run/mysqld/mysqld.sock`
+
 Change site details and ports and fill in the encryption keys. (Named constant 'ENCKEY' must be 32 characters long.)
 
 ###Configure Sphinx###
 
-```
-sudo cp /var/www/sphinx.conf /etc/sphinxsearch/
-sudo nano /etc/sphinxsearch/sphinx.conf
-sudo mkdir /var/lib/sphinx
-sudo mkdir /var/log/searchd
-sudo indexer -c /etc/sphinxsearch/sphinx.conf --all
-```
-Note: Make sure you update the MySQL details in sphinx.conf and change ```/var/run/mysql/mysql.sock``` to ```/var/run/mysqld/mysqld.sock```
+    sudo cp /var/www/sphinx.conf /etc/sphinxsearch/
+    sudo nano /etc/sphinxsearch/sphinx.conf
+    sudo mkdir /var/lib/sphinx
+    sudo mkdir /var/log/searchd
+    sudo indexer -c /etc/sphinxsearch/sphinx.conf --all
+
+Note: Make sure you update the MySQL details in sphinx.conf and change `/var/run/mysql/mysql.sock` to `/var/run/mysqld/mysqld.sock`
 
 ###Configure Ocelot###
 
 **Get Ocelot**
-```
-wget https://what.cd/ocelot-0.6.tar.bz2
-tar -xvf ocelot-0.6.tar.bz2
-cd ocelot-0.6
 
-cp config.cpp.template config.cpp
-nano config.cpp
-```
+    wget https://what.cd/ocelot-0.6.tar.bz2
+    tar -xvf ocelot-0.6.tar.bz2
+    cd ocelot-0.6
+    
+    cp config.cpp.template config.cpp
+    nano config.cpp
+
 Note: Edit MySQL details accordingly in config.cpp and change the port to 2710 if that is what was set in config.php (default).
 
 **Configure, Compile, Install**
-```
-./configure --with-mysql-lib=/usr/lib/x86_64-linux-gnu/
-make
-sudo make install
-```
+
+    ./configure --with-mysql-lib=/usr/lib/x86_64-linux-gnu/
+    make
+    sudo make install
 
 ###Create cronjob for Gazelle jobs###
 

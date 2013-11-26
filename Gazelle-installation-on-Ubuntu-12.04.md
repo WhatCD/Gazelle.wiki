@@ -1,6 +1,3 @@
-Installing Gazelle on Ubuntu 12.04
-==================================
-
 ###Install the software and dependencies###
 
 **Packages for Gazelle:**

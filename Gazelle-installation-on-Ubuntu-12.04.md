@@ -105,104 +105,101 @@ Note: Edit MySQL details accordingly in config.cpp and change the port to 2710 i
 
 ###Create cronjob for Gazelle jobs###
 
-```
-mkdir ~/logs
-sudo crontab -e
-```
+    mkdir ~/logs
+    sudo crontab -e
 
 Copy and paste the following:
-```
-0,15,30,45 * * * * php /var/www/schedule.php KEY >> /home/USER/logs/schedule.log
-10,25,40,55 * * * * php /var/www/peerupdate.php KEY >> /home/USER/logs/peerupdate.log
 
-* * * * * indexer -c /etc/sphinxsearch/sphinx.conf --rotate delta requests_delta
+    0,15,30,45 * * * * php /var/www/schedule.php KEY >> /home/USER/logs/schedule.log
+    10,25,40,55 * * * * php /var/www/peerupdate.php KEY >> /home/USER/logs/peerupdate.log
+    
+    * * * * * indexer -c /etc/sphinxsearch/sphinx.conf --rotate delta requests_delta
+    
+    5 0,12 * * * indexer -c /etc/sphinxsearch/sphinx.conf --rotate --all
 
-5 0,12 * * * indexer -c /etc/sphinxsearch/sphinx.conf --rotate --all
-```
 Note: Make sure you change KEY to the schedule key you used in config.php.
 
 ###Starting Gazelle processes at startup###
 
 **Memcached**
 
-```sudo mv /etc/memcached.conf /etc/memcached.conf.bak```
-
-```sudo nano /etc/memcached.conf```
+    sudo mv /etc/memcached.conf /etc/memcached.conf.bak
+    sudo nano /etc/memcached.conf
 
 Copy and paste the following:
-```
-# Run memcached as a daemon. This command is implied, and is not needed for the
-# daemon to run.
--d
 
-# Log memcached's output to /var/log/memcached
-logfile /var/log/memcached.log
+    # Run memcached as a daemon. This command is implied, and is not needed for the
+    # daemon to run.
+    -d
+    
+    # Log memcached's output to /var/log/memcached
+    logfile /var/log/memcached.log
+    
+    # Start with a cap of 512 megs of memory.
+    # Note that the daemon will grow to this size, 
+    # but does not start out holding this much memory
+    -m 512
+    
+    # Unix socket path to listen on (disables network support).
+    -s /var/run/memcached.sock
+    
+    # Permissions (in octal format) for Unix socket created with -s option.
+    -a 0777
+    
+    # Run the daemon as root.
+    -u root
+    
+    # Disable the use of CAS (and reduce the per-item size by 8 bytes).
+    -C
 
-# Start with a cap of 512 megs of memory.
-# Note that the daemon will grow to this size, 
-# but does not start out holding this much memory
--m 512
-
-# Unix socket path to listen on (disables network support).
--s /var/run/memcached.sock
-
-# Permissions (in octal format) for Unix socket created with -s option.
--a 0777
-
-# Run the daemon as root.
--u root
-
-# Disable the use of CAS (and reduce the per-item size by 8 bytes).
--C
-```
-Press ```Ctrl+X``` and select Yes.
+Press `Ctrl+X` and select Yes.
 
 Restart memcached to use the new configuration:
 
-```sudo service memcached restart```
+`sudo service memcached restart`
 
 **Sphinx**
 
-```sudo nano /etc/init.d/searchd```
+`sudo nano /etc/init.d/searchd`
 
 Copy and paste the following:
-```
-#!/bin/bash
 
-case "${1:-''}" in
-  'start')
-        /usr/bin/searchd
-        ;;
-  'stop')
-        /usr/bin/searchd --stop
-        ;;
-  'restart')
-        /usr/bin/searchd --stop && /usr/bin/searchd
-        ;;
-  *)
-        echo "Usage: $SELF start|stop|restart"
-        exit 1
-        ;;
-esac
-```
-Press ```Ctrl+X``` and select Yes.
+    #!/bin/bash
+    
+    case "${1:-''}" in
+      'start')
+            /usr/bin/searchd
+            ;;
+      'stop')
+            /usr/bin/searchd --stop
+            ;;
+      'restart')
+            /usr/bin/searchd --stop && /usr/bin/searchd
+            ;;
+      *)
+            echo "Usage: $SELF start|stop|restart"
+            exit 1
+            ;;
+    esac
+
+Press `Ctrl+X` and select Yes.
 
 Set correct permissions for script:
 
-```sudo chmod +x /etc/init.d/searchd```
+`sudo chmod +x /etc/init.d/searchd`
 
 Set searchd service to be started on boot:
 
-```sudo update-rc.d searchd defaults```
+`sudo update-rc.d searchd defaults`
 
 Start searchd:
 
-```sudo service searchd start```
+`sudo service searchd start`
 
 **Ocelot**
 
-To start Ocelot, open a screen by typing ```screen```, and then start Ocelot by typing ```ocelot```.
+To start Ocelot, open a screen by typing `screen`, and then start Ocelot by typing `ocelot`.
 
-To leave the screen, press ```Ctrl+A+D```.
+To leave the screen, press `Ctrl+A+D`.
 
-To re-enter the screen, type ```screen -r```.
+To re-enter the screen, type `screen -r`.

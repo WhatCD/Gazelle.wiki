@@ -2,7 +2,7 @@
 
 **Packages for Gazelle:**
 
-    sudo apt-get mysql-server mysql-client libmysql++-dev libmysqld-dev \
+    sudo apt-get install mysql-server mysql-client libmysql++-dev libmysqld-dev \
     libpng-dev libmcrypt-dev libxml2-dev memcached sphinxsearch binutils libev-dev git nginx
 
 **Install PHP 5.4:**

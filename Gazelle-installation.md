@@ -79,18 +79,18 @@ Finally, commit the layout to disk using the `w` command.
 
 **TL;DR:**
 
- fdisk /dev/sda
- n
- p
- <enter>
- <enter>
- +1GB
- n
- p
- <enter>
- <enter>
- <enter>
- w
+    fdisk /dev/sda
+    n
+    p
+    <enter>
+    <enter>
+    +1GB
+    n
+    p
+    <enter>
+    <enter>
+    <enter>
+    w
 
 ###Step 2 b. Creating file systems ###
 Type the following commands in the shell:
@@ -326,21 +326,21 @@ Time to make some coffee.
 
 Make sure the `server` section looks like this:
 
- server {
- server_name localhost;
+    server {
+        server_name localhost;
 
- access_log /var/log/nginx/localhost.access_log main;
- error_log /var/log/nginx/localhost.error_log info;
+        access_log /var/log/nginx/localhost.access_log main;
+        error_log /var/log/nginx/localhost.error_log info;
 
- root /var/www/localhost/;
+       root /var/www/localhost/;
 
- index index.php index.html;
+       index index.php index.html;
 
- location ~ .php$ {
- fastcgi_pass 127.0.0.1:9000;
- include fastcgi.conf;
- }
- }
+       location ~ .php$ {
+           fastcgi_pass 127.0.0.1:9000;
+           include fastcgi.conf;
+       }
+    }
 
 So remove the `listen 127.0.0.1;` line and add the `location` section and `index` line.
 
@@ -431,14 +431,13 @@ You need to do this again if you reboot the machine.
 Set the following as contents for the file:
 
 
- 0,15,30,45 * * * * /usr/bin/php /var/www/localhost/schedule.php SCHEDULE_KEY >> /root/schedule.log
+ `0,15,30,45 * * * * /usr/bin/php /var/www/localhost/schedule.php SCHEDULE_KEY >> /root/schedule.log`
 
- 10,25,40,55 * * * * /usr/bin/php /var/www/localhost/peerupdate.php SCHEDULE_KEY >> /root/peerupdate.log
+ `10,25,40,55 * * * * /usr/bin/php /var/www/localhost/peerupdate.php SCHEDULE_KEY >> /root/peerupdate.log`
 
- * * * * * /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta
+ `* * * * * /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta`
 
- 5 * * * * /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all
-
+ `5 * * * * /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all`
 
 
 ## Installing Ocelot ##

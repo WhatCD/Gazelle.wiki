@@ -64,7 +64,7 @@ Should mostly be fine out of the box. Try `ping -c 1 google.com`. If it works, g
 ## Step 2. Disk layout ##
 I'm going to be lazy, and will be just using one swap partition plus one big partition the size of the complete disk:
 
-### Step 2 a. Creatign partitions ###
+### Step 2 a. Creating partitions ###
 Type the following commands:
 
 `fdisk /dev/sda`
@@ -96,7 +96,9 @@ Finally, commit the layout to disk using the `w` command.
 Type the following commands in the shell:
 
  mkfs.ext4 /dev/sda2
+
  mkswap /dev/sda1
+
  swapon /dev/sda1
 
 ### Step 2 c. Mounting file systems ###

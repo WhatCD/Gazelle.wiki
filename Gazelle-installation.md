@@ -95,11 +95,11 @@ Finally, commit the layout to disk using the `w` command.
 ###Step 2 b. Creating file systems ###
 Type the following commands in the shell:
 
- mkfs.ext4 /dev/sda2
+ `mkfs.ext4 /dev/sda2`
 
- mkswap /dev/sda1
+ `mkswap /dev/sda1`
 
- swapon /dev/sda1
+ `swapon /dev/sda1`
 
 ### Step 2 c. Mounting file systems ###
 
@@ -123,13 +123,15 @@ Follow the instructions in [the Gentoo Handbook, Using a Stage from the Internet
 ### Step 3 c. Setting compile options ###
 Type the following in your shell:
 
- `cp /mnt/gentoo/usr/share/portage/config/make.conf.example /mnt/gentoo/etc/portage/make.conf
- nano -w /mnt/gentoo/etc/portage/make.conf`
+ `cp /mnt/gentoo/usr/share/portage/config/make.conf.example /mnt/gentoo/etc/portage/make.conf`
+
+ `nano -w /mnt/gentoo/etc/portage/make.conf`
 
 Navigate the file until you find the `CFLAGS` and `CXXFLAGS` settings. Read the documentation available there, but the following should be sane settings for most people:
 
  CFLAGS="-march=native -O2 -pipe"
- CXXFLAGS="${CFLAGS}"`
+
+ CXXFLAGS="${CFLAGS}"
 
 Then find `MAKEOPTS`. Setting it to `MAKEOPTS="-j2"` should do fine.
 
@@ -142,8 +144,10 @@ This is loosely based on [this chapter of the Gentoo Handbook](http://www.gentoo
 
 ### Getting into the chrooted environment ###
 **Execute the following commands, following the instructions mirrorselect provides:**
-mirrorselect -i -o >> /mnt/gentoo/etc/portage/make.conf
-mirrorselect -r -i -o >> /mnt/gentoo/etc/portage/make.conf`
+
+`mirrorselect -i -o >> /mnt/gentoo/etc/portage/make.conf`
+
+`mirrorselect -r -i -o >> /mnt/gentoo/etc/portage/make.conf`
 
 **Copy the `/etc/resolv.conf` file:**
 
@@ -151,15 +155,19 @@ mirrorselect -r -i -o >> /mnt/gentoo/etc/portage/make.conf`
 
 **Remount necessary file systems**:
 
- mount -t proc none /mnt/gentoo/proc
- mount --rbind /sys /mnt/gentoo/sys
- mount --rbind /dev /mnt/gentoo/dev
+ `mount -t proc none /mnt/gentoo/proc`
+
+ `mount --rbind /sys /mnt/gentoo/sys`
+
+ `mount --rbind /dev /mnt/gentoo/dev`
 
 **Enter the new environment:**
 
- chroot /mnt/gentoo /bin/bash
- source /etc/profile
- export PS1="(chroot) $PS1"
+ `chroot /mnt/gentoo /bin/bash`
+
+ `source /etc/profile`
+ 
+ `export PS1="(chroot) $PS1"`
 
 Yay, we're now on our own! Time to make this system bootable.
 
@@ -167,9 +175,11 @@ Yay, we're now on our own! Time to make this system bootable.
 
 Just **type the following** and get installing portage over with:
 
- mkdir /usr/portage
- emerge-webrsync
- emerge --sync
+ `mkdir /usr/portage`
+
+ `emerge-webrsync`
+
+ `emerge --sync`
 
 **Setting the proper USE flags:**
 We're now going to open `/etc/portage/make.conf` and set the USE flags we're going to build our system with. These settings help building packages with the proper options.
@@ -188,8 +198,9 @@ Compiling kernels is a huge topic. [Read this chapter of the Gentoo handbook for
 I'm going to be lazy and just use the genkernel package. If you want to configure and optimise the kernel yourself, [see here](http://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7).
 
 **Using genkernel:**
- emerge genkernel
- genkernel all
+ `emerge genkernel`
+
+ `genkernel all`
 
 ### Configuring your system ###
 
@@ -199,8 +210,9 @@ I'm going to be lazy and just use the genkernel package. If you want to configur
 
 Then Enter the following into that file. The amount of spaces doesn't matter.
 
- /dev/sda1 none swap sw 0 0
- /dev/sda2 / ext4 noatime 0 1
+ `/dev/sda1 none swap sw 0 0`
+
+ `/dev/sda2 / ext4 noatime 0 1`
 
 Delete all othes lines that do not start with `#`
 
@@ -236,35 +248,40 @@ If you need more specific networking configuration, see [this chapter of the Gen
 
 Run the following command:
 
- emerge syslog-ng logrotate vixie-cron dhcpcd
- rc-update add syslog-ng default
- rc-update add vixie-cron default
- rc-update add sshd default`
+ `emerge syslog-ng logrotate vixie-cron dhcpcd`
+
+ `rc-update add syslog-ng default`
+
+ `rc-update add vixie-cron default`
+
+ `rc-update add sshd default`
 
 **If you're using VirtualBox:**
 
- emerge virtualbox-guest-additions
+ `emerge virtualbox-guest-additions`
 
 ### Installing a boot loader ###
 
 Run the following commands:
 
- emerge grub:2
- grub2-install /dev/sda
- grub2-mkconfig -o /boot/grub/grub.cfg
+ `emerge grub:2`
+
+ `grub2-install /dev/sda`
+
+ `grub2-mkconfig -o /boot/grub/grub.cfg`
 
 
 ### Reboot ###
 Congratulations! You're done. Reboot the system:
 
- reboot
+ `reboot`
 
 ## (Optional) System update ##
 **Because we're running `~amd64` this has the potential to fail. Don't run if you don't know what you're doing**
 
 You can run this command to update the whole system:
 
- emerge -uDNav @world
+ `emerge -uDNav @world`
 
 # Installing Gazelle dependencies #
 
@@ -279,15 +296,17 @@ We're going to first install a few things on our base system:
 
 Make sure you execute the following commands:
 
- echo "dev-lang/php fpm" >> /etc/portage/package.use
- echo "app-admin/eselect-php fpm" >> /etc/portage/package.use
- echo "PHP_TARGETS="php5-5" >> /etc/portage/make.conf`
+ `echo "dev-lang/php fpm" >> /etc/portage/package.use`
+
+ `echo "app-admin/eselect-php fpm" >> /etc/portage/package.use`
+
+ `echo "PHP_TARGETS="php5-5" >> /etc/portage/make.conf`
 
 ## Installing ##
 
 Execute the following command:
 
- emerge nginx php git memcached pecl-memcache mysql app-misc/sphinx`
+ `emerge nginx php git memcached pecl-memcache mysql app-misc/sphinx`
 
 Time to make some coffee.
 
@@ -295,13 +314,15 @@ Time to make some coffee.
 
 ###Make sure services start on boot: ###
 
- rc-update add nginx default
- rc-update php-fpm default
- rc-update mysql default`
+ `rc-update add nginx default`
+
+ `rc-update php-fpm default`
+
+ `rc-update mysql default`
 
 ### Configure nginx
 
- nano -w /etc/nginx/nginx.conf
+ `nano -w /etc/nginx/nginx.conf`
 
 Make sure the `server` section looks like this:
 
@@ -325,7 +346,7 @@ So remove the `listen 127.0.0.1;` line and add the `location` section and `index
 
 ### Configure php ###
 
- nano -w /etc/php/fpm-php*/php.ini
+ `nano -w /etc/php/fpm-php*/php.ini`
 
 **Change the following settings:**
 1. `short_open_tag = On`
@@ -336,7 +357,7 @@ Change the same settings in `/etc/php/cli-php*/php.ini`
 
 Run
 
- emerge --config mysql
+ `emerge --config mysql`
 
 Don't forget the root password you set!
 
@@ -345,16 +366,17 @@ Don't forget the root password you set!
 ## Cloning the gazelle repo ##
 We're gonna need the files shipped in gazelle to continue, so let's start by cloning gazelle into the webserver root.
 
- rm -rf /var/www/localhost
- git clone git://git.what.cd/gazelle /var/www/localhost
+ `rm -rf /var/www/localhost`
+
+ `git clone git://git.what.cd/gazelle /var/www/localhost`
 
 ## Initialising the database ##
 
- mysql -p < /var/www/localhost/gazelle.sql
+ `mysql -p < /var/www/localhost/gazelle.sql`
 
 ## Set up sphinx.conf ##
 
- nano -w /var/www/localhost/sphinx.conf
+ `nano -w /var/www/localhost/sphinx.conf`
 
 Fill in the `sql_user` and `sql_pass` variables. The user can be root.
 
@@ -362,19 +384,20 @@ Make sure you set `sql_sock` to `/var/run/mysqld/mysqld.sock`.
 
 Execute
 
- mkdir -p /var/data/sphinx
- ln -s /var/www/localhost/sphinx.conf /etc/sphinx/sphinx.conf
+ `mkdir -p /var/data/sphinx`
+
+ `ln -s /var/www/localhost/sphinx.conf /etc/sphinx/sphinx.conf`
 
 ## Initialise sphinx ##
 
- indexer -c /etc/sphinx/sphinx.conf --all
+ `indexer -c /etc/sphinx/sphinx.conf --all`
 
 ## Configuring gazelle ##
 
 ### Copy the configuration template ###
 Run
 
- cp /var/www/localhost/classes/config.{template,php}
+ `cp /var/www/localhost/classes/config.{template,php}`
 
 ### Edit the config file ###
 
@@ -399,18 +422,21 @@ Set the following variables according to the instructions:
 ### Start memcached ###
 You need to do this again if you reboot the machine.
 
- memcached -d -m 64 -s /var/run/memcached.sock -a 0777 -t16 -C -u root
+ `memcached -d -m 64 -s /var/run/memcached.sock -a 0777 -t16 -C -u root`
 
 ### Set up cron jobs ###
 
- crontab -e
+ `crontab -e`
 
 Set the following as contents for the file:
 
 
  0,15,30,45 * * * * /usr/bin/php /var/www/localhost/schedule.php SCHEDULE_KEY >> /root/schedule.log
+
  10,25,40,55 * * * * /usr/bin/php /var/www/localhost/peerupdate.php SCHEDULE_KEY >> /root/peerupdate.log
+
  * * * * * /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta
+
  5 * * * * /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all
 
 
@@ -420,30 +446,31 @@ While not necessary for most dev uses, I'm going to install ocelot now.
 
 ### Install dependencies ###
 
- emerge boost mysql++ libev
+ `emerge boost mysql++ libev`
 
 ### Unpack ocelot ###
 
- tar jxf ocelot* && cd ocelot*
+ `tar jxf ocelot* && cd ocelot*`
 
 ### Configuring ocelot ###
 
 #### Copy the config template ####
 
- cp config.cpp{.template,}
+ `cp config.cpp{.template,}`
 
 #### Change the ocelot settings ####
 
- nano -w config.cpp
+ `nano -w config.cpp`
 
 Change the `mysql_username`, `mysql_password` and `site_password` variables to the right values.
 
 ### Compile ###
- ./configure
- make
+ `./configure`
+
+ `make`
 
 ### Run ###
 Switch to an alternative terminal (Alt + F2) (you may also use screen), log in,
 and run
 
- /var/www/localhost/ocelot*/ocelo
+ `/var/www/localhost/ocelot*/ocelo`

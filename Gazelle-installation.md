@@ -368,7 +368,7 @@ We're gonna need the files shipped in gazelle to continue, so let's start by clo
 
  `rm -rf /var/www/localhost`
 
- `git clone git://git.what.cd/gazelle /var/www/localhost`
+ `git clone https://github.com/WhatCD/Gazelle.git /var/www/localhost`
 
 ## Initialising the database ##
 

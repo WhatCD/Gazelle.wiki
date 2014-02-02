@@ -14,7 +14,7 @@ Install PHP 5.4:
 
 **Packages for Ocelot**
 
-    sudo apt-get install make dpkg-dev automake libtool
+    sudo apt-get install make dpkg-dev automake libtool libbz2-dev
 
 Install GCC 4.8 and G++ 4.8:
 

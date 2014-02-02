@@ -5,7 +5,7 @@
     sudo apt-get install mysql-server mysql-client libmysql++-dev libmysqld-dev \
     libpng-dev libmcrypt-dev libxml2-dev memcached sphinxsearch binutils libev-dev git nginx
 
-**Install PHP 5.4:**
+Install PHP 5.4:
 
     sudo apt-get install python-software-properties
     sudo add-apt-repository ppa:ondrej/php5-oldstable
@@ -14,7 +14,26 @@
 
 **Packages for Ocelot**
 
-`sudo apt-get install build-essential automake libtool libboost-all-dev`
+    sudo apt-get install make dpkg-dev automake libtool
+
+Install GCC 4.8 and G++ 4.8:
+
+Note: Needed for C++11 features used by Ocelot.
+
+    sudo add-apt-repository ppa:ubuntu-toolchain-r/test
+    sudo apt-get update
+    sudo apt-get install gcc-4.8 g++-4.8
+
+Install Boost libraries:
+
+Note: Grab latest version from http://sourceforge.net/projects/boost/files/boost/
+
+    tar -zxf boost_VERSION.tar.gz
+    cd boost_VERSION
+
+    ./bootstrap.sh --prefix=/usr/local
+    ./b2 stage toolset=gcc cxxflags=-std=gnu++11 threading=multi link=shared
+    sudo ./b2 install toolset=gcc cxxflags=-std=gnu++11 threading=multi link=shared
 
 ###Configure Nginx###
 
@@ -85,9 +104,9 @@ Note: Make sure you update the MySQL details in sphinx.conf and change `/var/run
 
 **Get Ocelot**
 
-    wget https://what.cd/ocelot-0.6.tar.bz2
-    tar -xvf ocelot-0.6.tar.bz2
-    cd ocelot-0.6
+    wget https://what.cd/ocelot-0.7.tar.bz2
+    tar -xvf ocelot-0.7.tar.bz2
+    cd ocelot-0.7
     
     cp config.cpp.template config.cpp
     nano config.cpp

@@ -2,27 +2,30 @@
 
 **Packages for Gazelle:**
 
-    sudo apt-get install mysql-server mysql-client libmysql++-dev libmysqld-dev \
-    libpng-dev libmcrypt-dev libxml2-dev memcached sphinxsearch binutils libev-dev git nginx
-
-Install PHP 5.4:
+Add PPA containing PHP5
 
     sudo apt-get install python-software-properties
     sudo add-apt-repository ppa:ondrej/php5-oldstable
     sudo apt-get update
-    sudo apt-get install php5-fpm php-soap php-pear php5-memcache php5-curl php5-mysql php5-mcrypt php5-gd
+
+Install packages
+
+    sudo apt-get install mysql-server mysql-client libmysql++-dev libmysqld-dev \
+    libpng-dev libmcrypt-dev libxml2-dev memcached sphinxsearch binutils libev-dev git nginx \
+    php5-fpm php-soap php-pear php5-memcache php5-curl php5-mysql php5-mcrypt php5-gd
 
 **Packages for Ocelot**
 
-    sudo apt-get install make dpkg-dev automake libtool libbz2-dev
-
-Install GCC 4.8 and G++ 4.8:
+Add PPA containing newer g++ compiler
 
 Note: Needed for C++11 features used by Ocelot.
 
     sudo add-apt-repository ppa:ubuntu-toolchain-r/test
     sudo apt-get update
-    sudo apt-get install gcc-4.8 g++-4.8
+
+Install packages
+
+    sudo apt-get install make g++-4.8 libbz2-dev
 
 Install Boost libraries:
 

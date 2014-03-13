@@ -130,8 +130,8 @@ Note: Edit MySQL details accordingly in config.cpp and change the port to 2710 i
 
 Copy and paste the following:
 
-    0,15,30,45 * * * * php /var/www/schedule.php KEY >> /home/USER/logs/schedule.log
-    10,25,40,55 * * * * php /var/www/peerupdate.php KEY >> /home/USER/logs/peerupdate.log
+    0,15,30,45 * * * * php /var/www/schedule.php SCHEDULE_KEY >> /home/USER/logs/schedule.log
+    10,25,40,55 * * * * php /var/www/peerupdate.php SCHEDULE_KEY >> /home/USER/logs/peerupdate.log
     
     * * * * * indexer -c /etc/sphinxsearch/sphinx.conf --rotate delta requests_delta
     

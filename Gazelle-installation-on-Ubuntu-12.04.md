@@ -74,7 +74,8 @@ Restart Nginx:
 **Get Gazelle:**
 
     git clone https://github.com/WhatCD/Gazelle.git
-    sudo cp -r gazelle/* /var/www
+    sudo mkdir /var/www
+    sudo cp -r Gazelle/* /var/www
 
 **Import starter database**
 

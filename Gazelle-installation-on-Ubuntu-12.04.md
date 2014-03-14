@@ -228,7 +228,7 @@ To leave the screen, press `Ctrl+A+D`.
 
 To re-enter the screen, type `screen -r`.
 
-## Known Issues
+# Known Issues
 P.S.) Do not use Ubuntu 13.10. You will be stuck make the Ocelot.
 > 
 P.S.) Honestly, It does not work on 12.04. You will be see the error messages.

@@ -249,3 +249,5 @@ P.S.) Ocelot the error messages.
 Solution:
 
 `env LD_LIBRARY_PATH=/usr/local/lib`
+
+But Canonical is not recommaned LD_LIBRARY_PATH.

@@ -250,4 +250,4 @@ Solution:
 
 `env LD_LIBRARY_PATH=/usr/local/lib`
 
-But Canonical is not recommaned LD_LIBRARY_PATH.
+But Canonical is not recommend LD_LIBRARY_PATH.

@@ -1,6 +1,4 @@
-###Install the software and dependencies###
-
-Do not use Ubuntu 13.10. You will be stuck make the Ocelot.
+### Install the software and dependencies###
 
 **Packages for Gazelle:**
 
@@ -227,3 +225,7 @@ To start Ocelot, open a screen by typing `screen`, and then start Ocelot by typi
 To leave the screen, press `Ctrl+A+D`.
 
 To re-enter the screen, type `screen -r`.
+
+P.S.) Do not use Ubuntu 13.10. You will be stuck make the Ocelot.
+P.S.) Honestly, It does not work on 12.04. You will be see the error messages.
+> ocelot: error while loading shared libraries: libboost_iostreams.so.1.55.0: cannot open shared object file: No such file or directory

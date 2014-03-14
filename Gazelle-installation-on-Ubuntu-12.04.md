@@ -1,5 +1,7 @@
 ###Install the software and dependencies###
 
+Do not use Ubuntu 13.10. You will be stuck make the Ocelot.
+
 **Packages for Gazelle:**
 
 Add PPA containing PHP5

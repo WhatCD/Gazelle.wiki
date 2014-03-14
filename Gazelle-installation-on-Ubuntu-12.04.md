@@ -1,4 +1,4 @@
-### Install the software and dependencies###
+# Install the software and dependencies
 
 **Packages for Gazelle:**
 
@@ -40,7 +40,9 @@ Note: Grab latest version from http://sourceforge.net/projects/boost/files/boost
     ./b2 stage toolset=gcc cxxflags=-std=gnu++11 threading=multi link=shared
     sudo ./b2 install toolset=gcc cxxflags=-std=gnu++11 threading=multi link=shared
 
-###Configure Nginx###
+# Configure
+
+### Configure Nginx
 
     sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak
     sudo nano /etc/nginx/sites-available/default

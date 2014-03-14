@@ -230,13 +230,15 @@ To re-enter the screen, type `screen -r`.
 
 # Known Issues
 
-P.S.) Do not use Ubuntu 13.10. You will be stuck make the Ocelot.
+P.S.) Do not use Ubuntu 13.10. You will see white screen of frontend and stuck make the Ocelot of backend.
 
 > /usr/bin/ld: site_comm.o: undefined reference to symbol 'pthread_create@@GLIBC_2.2.5'
 
 > /lib/x86_64-linux-gnu/libpthread.so.0: error adding symbols: DSO missing from command line
 
 > collect2: error: ld returned 1 exit status
+
+You can use LIBS for -lpthread. 
 
 P.S.) Honestly, It does not work on 12.04. You will be see the error messages.
 

@@ -45,13 +45,13 @@ Note: Grab latest version from http://sourceforge.net/projects/boost/files/boost
     sudo cp /etc/nginx/sites-available/default /etc/nginx/sites-available/default.bak
     sudo nano /etc/nginx/sites-available/default
 
-Copy and paste the following:
+Copy and paste the following. edit HOST_NAME:
 
     server {
             root /var/www;
             index index.php;
     
-            server_name localhost;
+            server_name HOST_NAME;
     
             location / {
                     try_files $uri $uri/ /index.php;

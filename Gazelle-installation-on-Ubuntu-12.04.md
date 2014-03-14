@@ -242,6 +242,10 @@ You can use LIBS for -lpthread.
 
 But white page still not answer.
 
-P.S.) Honestly, It does not work on 12.04. You will be see the error messages.
+P.S.) Ocelot the error messages.
 
 > ocelot: error while loading shared libraries: libboost_iostreams.so.1.55.0: cannot open shared object file: No such file or directory
+
+Solution:
+
+`env LD_LIBRARY_PATH=/usr/local/lib`

@@ -230,7 +230,18 @@ To re-enter the screen, type `screen -r`.
 
 # Known Issues
 
-P.S.) Do not use Ubuntu 13.10. You will see white page of frontend and stuck make the Ocelot of backend.
+## Ocelot error messages.
+> ocelot: error while loading shared libraries: libboost_iostreams.so.1.55.0: cannot open shared object file: No such file or directory
+
+Solution:
+
+`env LD_LIBRARY_PATH=/usr/local/lib`
+
+But Canonical is not recommend LD_LIBRARY_PATH.
+
+## If used Ubuntu 13.10.
+
+You will see white page of frontend and stuck make the Ocelot of backend.
 
 > /usr/bin/ld: site_comm.o: undefined reference to symbol 'pthread_create@@GLIBC_2.2.5'
 
@@ -241,13 +252,3 @@ P.S.) Do not use Ubuntu 13.10. You will see white page of frontend and stuck mak
 You can use LIBS for -lpthread.
 
 But white page still not answer.
-
-P.S.) Ocelot the error messages.
-
-> ocelot: error while loading shared libraries: libboost_iostreams.so.1.55.0: cannot open shared object file: No such file or directory
-
-Solution:
-
-`env LD_LIBRARY_PATH=/usr/local/lib`
-
-But Canonical is not recommend LD_LIBRARY_PATH.

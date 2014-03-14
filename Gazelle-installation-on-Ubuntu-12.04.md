@@ -26,6 +26,7 @@ Note: Needed for C++11 features used by Ocelot.
 Install packages
 
     sudo apt-get install make g++-4.8 libbz2-dev
+    sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 50
 
 Install Boost libraries:
 

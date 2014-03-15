@@ -12,7 +12,7 @@ Install packages
 
     sudo apt-get install mysql-server mysql-client libmysql++-dev libmysqld-dev \
     libpng-dev libmcrypt-dev libxml2-dev memcached sphinxsearch binutils libev-dev git nginx \
-    php5-fpm php-soap php-pear php5-memcache php5-curl php5-mysql php5-mcrypt php5-gd
+    php5-fpm php-soap php-pear php5-memcache php5-curl php5-mysql php5-mcrypt php5-gd sendmail
 
 **Packages for Ocelot**
 

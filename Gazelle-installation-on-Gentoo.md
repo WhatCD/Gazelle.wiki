@@ -140,8 +140,9 @@ This is loosely based on [this chapter of the Gentoo Handbook](http://www.gentoo
 
 ### Getting into the chrooted environment ###
 **Execute the following commands, following the instructions mirrorselect provides:**
-mirrorselect -i -o >> /mnt/gentoo/etc/portage/make.conf 
-mirrorselect -r -i -o >> /mnt/gentoo/etc/portage/make.conf`
+
+    mirrorselect -i -o >> /mnt/gentoo/etc/portage/make.conf
+    mirrorselect -r -i -o >> /mnt/gentoo/etc/portage/make.conf
 
 **Copy the `/etc/resolv.conf` file:**
 

@@ -127,7 +127,7 @@ Note: Edit MySQL details accordingly in config.cpp and change the port to 2710 i
     make
     sudo make install
 
-###Create cronjob for Gazelle jobs###
+###Create cron job for Gazelle jobs###
 
     mkdir ~/logs
     sudo crontab -e

@@ -173,9 +173,9 @@ Just **type the following** and get installing portage over with:
 **Setting the proper USE flags:**
 We're now going to open `/etc/portage/make.conf` and set the USE flags we're going to build our system with. These settings help building packages with the proper options.
 
-1. nano -w /etc/portage/make.conf`
+1. `nano -w /etc/portage/make.conf`
 2. Browse to the line that says `#USE="X gtk gnome -alsa"`
-3. Add the following line below it: `USE="-X -gtk -gnome -qt4 -kde bash-completion crypt bcmath php mysql mysqli"
+3. Add the following line below it: `USE="-X -gtk -gnome -qt4 -kde bash-completion crypt bcmath php mysql mysqli"`
 
 ### Installing the kernel ###
 Compiling kernels is a huge topic. [Read this chapter of the Gentoo handbook for more information.](http://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7)
@@ -196,7 +196,7 @@ I'm going to be lazy and just use the genkernel package. If you want to configur
 
     nano -w /etc/fstab
 
-Then Enter the following into that file. The amount of spaces doesn't matter.
+Then enter the following into that file. The amount of white space doesn't matter.
 
     /dev/sda1   none         swap    sw                   0 0
     /dev/sda2   /            ext4    noatime              0 1
@@ -238,7 +238,7 @@ Run the following command:
     emerge syslog-ng logrotate vixie-cron dhcpcd  
     rc-update add syslog-ng default
     rc-update add vixie-cron default
-    rc-update add sshd default`
+    rc-update add sshd default
 
 **If you're using VirtualBox:**
 
@@ -280,13 +280,13 @@ Make sure you execute the following commands:
 
     echo "dev-lang/php fpm" >> /etc/portage/package.use
     echo "app-admin/eselect-php fpm" >> /etc/portage/package.use
-    echo "PHP_TARGETS="php5-5" >> /etc/portage/make.conf`
+    echo "PHP_TARGETS="php5-5" >> /etc/portage/make.conf
 
 ## Installing ##
 
 Execute the following command:
 
-    emerge nginx php git memcached pecl-memcache mysql app-misc/sphinx`
+    emerge nginx php git memcached pecl-memcache mysql app-misc/sphinx
 
 Time to make some coffee.
 
@@ -296,7 +296,7 @@ Time to make some coffee.
 
     rc-update add nginx default
     rc-update php-fpm default
-    rc-update mysql default`
+    rc-update mysql default
 
 ### Configure nginx
 
@@ -322,7 +322,7 @@ Make sure the `server` section looks like this:
 
 So remove the `listen 127.0.0.1;` line and add the `location` section and `index` line.
 
-### Configure php ### 
+### Configure PHP ### 
 
     nano -w /etc/php/fpm-php*/php.ini
 
@@ -331,7 +331,7 @@ So remove the `listen 127.0.0.1;` line and add the `location` section and `index
 
 Change the same settings in `/etc/php/cli-php*/php.ini`
 
-### Configuring mysql ###
+### Configuring MySQL ###
 
 Run 
 
@@ -339,10 +339,10 @@ Run
 
 Don't forget the root password you set!
 
-# Setting up gazelle #
+# Setting up Gazelle #
 
-## Cloning the gazelle repo ##
-We're gonna need the files shipped in gazelle to continue, so let's start by cloning gazelle into the webserver root.
+## Cloning the Gazelle repository ##
+We're going to need the files shipped in Gazelle to continue, so let's start by cloning the Gazelle repository into the web server's root.
 
     rm -rf /var/www/localhost
     git clone git://git.what.cd/gazelle /var/www/localhost
@@ -368,31 +368,31 @@ Execute
 
     indexer -c /etc/sphinx/sphinx.conf --all
 
-## Configuring gazelle ##
+## Configuring Gazelle ##
 
 ### Copy the configuration template ### 
 Run 
 
     cp /var/www/localhost/classes/config.{template,php}
 
-### Edit the config file ###
+### Edit the configuration file ###
 
 Set the following variables according to the instructions:
 
-1. `SITE_NAME` to "gazelle test" 
-2. `SITE_IP` to the IP address the machine is using (you can use the `ifconfig` command to find out which IP you are using)
-3. `SSL_SITE_URL` to "localhost"
-4. `NONSSL_SITE_URL` to "localhost"
+1. `SITE_NAME` to `gazelle test`
+2. `SITE_IP` to the IP address the machine is using. You can use the `ip addr` or `ifconfig` commands to find out which IP address you are using.
+3. `SSL_SITE_URL` to `localhost`
+4. `NONSSL_SITE_URL` to `localhost`
 5. `SERVER_ROOT` to `/var/www/localhost`
 6. `ANNOUNCE_URL` to `'http://'.NONSSL_SITE_URL.':34000'`
-7. `ENCKEY` to a random keyboard smash or [something more random](http://www.random.org/strings/?num=4&len=20&digits=on&upperalpha=on&loweralpha=on&unique=off&format=plain&rnd=new)
-8. `SITE_SALT` **VERY IMPORTANT** that you set this. Use a [long, random string](http://www.random.org/strings/?num=4&len=20&digits=on&upperalpha=on&loweralpha=on&unique=off&format=plain&rnd=new)
+7. `ENCKEY` to a random keyboard smash or [something more random](https://www.grc.com/passwords.htm)
+8. `SITE_SALT` **VERY IMPORTANT** that you set this. Use a [long, random string](https://www.grc.com/passwords.htm)
 9. `SCHEDULE_KEY` Set this to a word or something. Randomness isn't that important.
 10. `RSS_HASH` Set this one to a random string as well
-11. `SQLLOGIN` Set this to the SQL username, `root` should work.
+11. `SQLLOGIN` Set this to the SQL username. `root` should work.
 12. `SQLPASS` Set this to the SQL password you set earlier.
 13. `SQLSOCK` Set this to `/var/run/mysqld/mysqld.sock`
-14. `TRACKER_PORT` Set this to 34000
+14. `TRACKER_PORT` Set this to `34000`
 15. `TRACKER_SECRET` Set this to a 32 character string. An easy way to get a 32 character string is to take the MD5 hash of something complicated. 
 
 ### Start memcached ###
@@ -406,36 +406,33 @@ You need to do this again if you reboot the machine.
 
 Set the following as contents for the file:
 
-
     0,15,30,45  *  *   *    *       /usr/bin/php /var/www/localhost/schedule.php SCHEDULE_KEY >> /root/schedule.log
     10,25,40,55 *  *   *    *       /usr/bin/php /var/www/localhost/peerupdate.php SCHEDULE_KEY >> /root/peerupdate.log
     *           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta
     5           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all
 
-
-
 ## Installing Ocelot ##
-While not necessary for most dev uses, I'm going to install ocelot now. 
+While not necessary for most development purposes, I'm going to install Ocelot now. 
 
 ### Install dependencies ###
 
     emerge boost mysql++ libev
 
-### Unpack ocelot ###
+### Unpack Ocelot ###
 
     tar jxf ocelot* && cd ocelot*
 
-### Configuring ocelot ###
+### Configuring Ocelot ###
 
-#### Copy the config template ####
+#### Copy the configuration template ####
     
     cp config.cpp{.template,}
 
-#### Change the ocelot settings ####
+#### Change Ocelot settings ####
     
     nano -w config.cpp
 
-Change the `mysql_username`, `mysql_password` and `site_password` variables to the right values. 
+Change the `mysql_username`, `mysql_password`, and `site_password` variables to the right values. 
 
 ### Compile ###
     ./configure

@@ -227,11 +227,16 @@ Set `hostname="gazelletest"`.
 
 If you need more specific networking configuration, see [this chapter of the Gentoo Handbook](http://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=8#doc_chap2).
 
+#### Setting networking to DHCP ####
+1. nano -w /etc/conf.d/net 
+2. add the line `config_eth0="dhcp"`
+
 #### Autostart networking on boot ####
 
 1. Figure out the name of your network device: `ifconfig -s`
 2. Jot down the names of the network interfaces.
 3. Then do for each network interface: `ln -s /etc/init.d/net.lo /etc/init.d/net.eth0 && rc-update add /etc/init.d/net.eth0 default` Replace `eth0` with the actual interface name.
+4. If your network interface isn't `eth0`, go back to the previous segment and update your config.
 
 #### Change the root password ####
 

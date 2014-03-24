@@ -1,5 +1,7 @@
 If you don't want to use the available virtual machine, below is a guide to installing Gazelle, using the Gentoo operating system, to closely match the tools What.CD uses. We are using Gentoo in this guide, but you should be able to apply most of the gazelle configuration steps on any other operating system. Skip the installing gentoo and installing dependencies steps, and install those using your own favourite package manager or source tarballs.
 
+If you just want to get up and running as quickly as possible, check out [the Gazelle Vagrant image](https://github.com/WhatCD/Gazelle/wiki/Gazelle-development-using-Vagrant).
+
 # Prequisites #
 
 * A (virtual) machine to install Gentoo on
@@ -105,7 +107,7 @@ Type the following commands in the shell:
 
 Just type the following:
 
- mount /dev/sda2 /mnt/gentoo/
+ `mount /dev/sda2 /mnt/gentoo/`
 
 ## Step 3 Installing the Gentoo installation files ##
 

@@ -131,9 +131,10 @@ Type the following in your shell:
 
 Navigate the file until you find the `CFLAGS` and `CXXFLAGS` settings. Read the documentation available there, but the following should be sane settings for most people:
 
- CFLAGS="-march=native -O2 -pipe"
-
- CXXFLAGS="${CFLAGS}"
+```
+CFLAGS="-march=native -O2 -pipe"
+CXXFLAGS="${CFLAGS}"
+```
 
 Then find `MAKEOPTS`. Setting it to `MAKEOPTS="-j2"` should do fine.
 

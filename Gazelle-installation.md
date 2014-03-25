@@ -427,10 +427,25 @@ Set the following variables according to the instructions:
 14. `TRACKER_PORT` Set this to 34000
 15. `TRACKER_SECRET` Set this to a 32 character string. An easy way to get a 32 character string is to take the MD5 hash of something complicated.
 
-### Start memcached ###
-You need to do this again if you reboot the machine.
+### Configure memcached ###
 
- `memcached -d -m 64 -s /var/run/memcached.sock -a 0777 -t16 -C -u root`
+`rc-update add syslog-ng default`
+
+Edit the memcached config file /etc/conf.d/memcached
+
+Set
+
+`MEMCACHED_RUNAS="root"`
+
+`SOCKET="/var/run/memcached.sock"`
+
+`SOCKET_MASK="0777"`
+
+`MISC_OPTS="-C -t16"`
+
+Start memcached
+
+`rc-service memcached start`
 
 ### Set up cron jobs ###
 

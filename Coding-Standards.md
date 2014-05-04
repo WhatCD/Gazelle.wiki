@@ -5,27 +5,26 @@ NOTE: The standards defined in this document will likely differ from
 what is actually seen in the Gazelle code. This document is the first
 step in properly enforcing coding standards throughout the project.
 
-# Table of Contents
+## Table of Contents
 
-1. FILE FORMATTING
-2. CODE STYLING
-    1. Code styling for PHP and JavaScript
-    2. Code styling for CSS
-    3. Code styling for SQL
-3. NAMING CONVENTIONS
-    1. Function names
-    2. Variable names
-    3. Class names
-    4. SQL names
-    5. Miscellaneous names
-4. COMMENTS
-5. USER INTERFACE
-6. MODEL VIEW DESIGN
-7. EXAMPLES
-    1. PHP examples
-    2. CSS examples
-    3. SQL examples
-
+1. [FILE FORMATTING](#file-formatting)
+2. [CODE STYLING](#code-styling)
+    1. [Code styling for PHP and JavaScript](#code-styling-for-php-and-javascript)
+    2. [Code styling for CSS](#code-styling-for-css)
+    3. [Code styling for SQL](#code-styling-for-sql)
+3. [NAMING CONVENTIONS](#naming-conventions)
+    1. [Function names](#function-names)
+    2. [Variable names](#variable-names)
+    3. [Class names](#class-names)
+    4. [SQL names](#sql-names)
+    5. [Miscellaneous names](#miscellaneous-names)
+4. [COMMENTS](#comments)
+5. [USER INTERFACE](#user-interface)
+6. [MODEL VIEW DESIGN](#model-view-design)
+7. [EXAMPLES](#examples)
+    1. [PHP examples](#php-examples)
+    2. [CSS examples](#css-examples)
+    3. [SQL examples](#sql-examples)
 
 This document contains the coding standards for Gazelle.
 This document is a work-in-progress and is subject to change.
@@ -34,30 +33,7 @@ NOTE: The standards defined in this document will likely differ from
 what is actually seen in the Gazelle code. This document is the first
 step in properly enforcing coding standards throughout the project.
 
-
-== TABLE OF CONTENTS ==
-
-1.	FILE FORMATTING
-2.	CODE STYLING
-2.1		Code styling for PHP and JavaScript
-2.2		Code styling for CSS
-2.3		Code styling for SQL
-3.	NAMING CONVENTIONS
-3.1		Function names
-3.2		Variable names
-3.3		Class names
-3.4		SQL names
-3.5		Miscellaneous names
-4.	COMMENTS
-5.	USER INTERFACE
-6.	MODEL VIEW DESIGN1
-7.	EXAMPLES
-7.1		PHP examples
-7.2		CSS examples
-7.3		SQL examples
-
-
-# FILE FORMATTING
+## FILE FORMATTING
 
 Tabs shall always be used for indentation.
 
@@ -70,10 +46,8 @@ line endings (CR+LF) or old Mac-style line endings (CR).
 File names for PHP, CSS, and JavaScript files shall be all lowercase and
 use underscores instead of spaces.
 
-
-# CODE STYLING
-
-## Code styling for PHP and JavaScript
+## CODE STYLING
+### Code styling for PHP and JavaScript
 
 All statement blocks, including functions, shall have the opening brace
 at the end of the same line with a space before the brace. The astute
@@ -104,7 +78,7 @@ printing a variable.
 
 When declaring JavaScript variables, `var` shall always be used.
 
-## Code styling for CSS
+### Code styling for CSS
 
 `property: value;` pairs shall be separated by a space, and the value
 shall be followed by a semi-colon.
@@ -115,7 +89,7 @@ on multiple lines to improve readability.
 The opening brace shall be on the same line as the last related
 selector with a space between the selector and the brace.
 
-## Code styling for SQL
+### Code styling for SQL
 
 Long SQL queries shall be separated on multiple lines.
 
@@ -135,19 +109,18 @@ statements.
 The "not equal to" operator `!=` must be used instead of the alternative
 operator `<>`.
 
-
-# NAMING CONVENTIONS
+## NAMING CONVENTIONS
 
 Function, variable, and class names shall always be descriptive.
 
-## Function names
+### Function names
 
 PHP function names shall be written in `lowercase_with_underscores`.
 
 JavaScript function names shall be written in `camelCase` with a leading
 lowercase letter.
 
-## Variable names
+### Variable names
 
 PHP variable names shall be written in `CamelCase` with a leading
 uppercase letter.
@@ -158,7 +131,7 @@ leading lowercase letter.
 JavaScript local-scope variables shall be written in
 `lowercase_with_underscores`.
 
-## Class names
+### Class names
 
 PHP class names shall be written in `CamelCase` with a leading uppercase
 letter.
@@ -166,7 +139,7 @@ letter.
 PHP class constants shall be written in `CamelCase` with a leading
 uppercase letter.
 
-## SQL names
+### SQL names
 
 All SQL keywords shall be written in all UPPERCASE.
 
@@ -179,21 +152,19 @@ All automatically-incremented ID columns shall be named `ID`, while the
 other columns for Identification numbers shall have names like `RequestID`, `TorrentID`,
 etc.
 
-## Miscellaneous names
+### Miscellaneous names
 
 PHP global constants shall be written in `ALL_CAPS`.
 
 PHP constants `true`, `false`, and `null` shall be written in all lowercase.
 
-
-# COMMENTS
+## COMMENTS
 
 Use C89-style `/* ... */` comments for multi-line comments.
 
 Use C99-style `// ...` comments for single-line comments.
 
-
-# USER INTERFACE
+## USER INTERFACE
 
 All button labels shall use sentence case.
 
@@ -211,7 +182,7 @@ for the most likely issues to encounter in web design:
 * http://msdn.microsoft.com/en-us/library/windows/desktop/aa511488.aspx
 * http://msdn.microsoft.com/en-us/library/windows/desktop/aa511494.aspx
 
-# MODEL VIEW DESIGN
+## MODEL VIEW DESIGN
 
 All new additions to Gazelle should follow this Model + View design pattern. Current code in Gazelle will be refactored to coincide with this pattern.
 
@@ -334,9 +305,8 @@ The following 3 code samples demonstrate what the Model View design should look 
 	?>
 	
 
-# EXAMPLES
-
-## PHP examples
+## EXAMPLES
+### PHP examples
 
 	if ($Foo >= 0) {
 		$SomeString = "this is a string $DiffString with more text";
@@ -364,8 +334,7 @@ The following 3 code samples demonstrate what the Model View design should look 
 
 	// This is a good, single-line comment.
 
-
-## CSS examples
+### CSS examples
 
     <a href="foobar.php" style="font-weight: bold;">link text</a>
 
@@ -382,8 +351,7 @@ The following 3 code samples demonstrate what the Model View design should look 
 		color: #757575;
 	}
 
-
-# SQL examples
+### SQL examples
 
 	SELECT
 		r.ID, e.EditionID, r.Title, r.Year, r.CatalogueNumber,

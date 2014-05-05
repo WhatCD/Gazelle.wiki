@@ -12,7 +12,13 @@ Install packages
 
 Install packages
 
-    sudo apt-get install make g++ libbz2-dev
+    sudo apt-get install make g++ libbz2-dev libtcmalloc-minimal4
+
+Create link for TCMalloc library file
+
+    sudo ln -s /usr/lib/libtcmalloc_minimal.so.4 /usr/lib/libtcmalloc.so
+
+Note: Read more about TCMalloc here: http://goog-perftools.sourceforge.net/doc/tcmalloc.html
 
 Install Boost libraries:
 

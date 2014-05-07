@@ -229,9 +229,18 @@ Under 'Language Options'
 
 Press `Ctrl+X` and select Yes.
 
+    sudo nano /etc/php5/cli/php.ini
+
+Under 'Language Options'
+
+    short_open_tag = On
+
+Press `Ctrl+X` and select Yes.
+
 **Enable mcrypt extension**
 
     sudo ln -s /etc/php5/mods-available/mcrypt.ini /etc/php5/fpm/conf.d/20-mcrypt.ini
+    sudo ln -s /etc/php5/mods-available/mcrypt.ini /etc/php5/cli/conf.d/20-mcrypt.ini
 
 Restart php-fpm:
 

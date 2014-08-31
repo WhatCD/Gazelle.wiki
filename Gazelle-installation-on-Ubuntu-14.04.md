@@ -101,7 +101,7 @@ Note: Make sure you update the MySQL details in sphinx.conf
 
 **Get Ocelot**
 
-    wget https://what.cd/ocelot-0.8.tar.gz
+    wget https://what.cd/ocelot-0.8.tar.gz --no-check-certificate
     tar -zxf ocelot-0.8.tar.gz
     cd ocelot-0.8
     

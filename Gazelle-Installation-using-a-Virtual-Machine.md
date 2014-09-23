@@ -420,7 +420,7 @@ While not necessary for most development purposes, I'm going to install Ocelot n
 
 ### Unpack Ocelot ###
 
-    tar jxf ocelot* && cd ocelot*
+    tar zxf ocelot* && cd ocelot*
 
 ### Configuring Ocelot ###
 

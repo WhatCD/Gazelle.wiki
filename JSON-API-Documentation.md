@@ -11,6 +11,7 @@ You must be logged in to use the API, this is done by sending a POST request to 
 - C# - https://github.com/frankston/WhatAPI
 - PHP - https://github.com/GLaDOSDan/whatcd-php
 - PHP - https://github.com/Jleagle/php-gazelle
+- Go - https://github.com/kdvh/whatapi
 
 Questions about the API can be answered in `#what.cd-code` or `#gazelle`. 
 

@@ -1,3 +1,5 @@
+These coding standards apply to legacy (PHP) Gazelle. For the new project, see https://github.com/meteor-gazelle/.
+
 # Installing Gazelle dependencies #
 
 We're going to first install a few things on our base system:

@@ -5,6 +5,9 @@ NOTE: The standards defined in this document will likely differ from
 what is actually seen in the Gazelle code. This document is the first
 step in properly enforcing coding standards throughout the project.
 
+**These coding standards apply to legacy (PHP) Gazelle. For the new project,
+see https://github.com/meteor-gazelle/.**
+
 ## Table of Contents
 
 1. [FILE FORMATTING](#file-formatting)

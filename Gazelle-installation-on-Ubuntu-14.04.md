@@ -1,3 +1,5 @@
+These instructions apply to legacy (PHP) Gazelle. For the new project, see https://github.com/meteor-gazelle/.
+
 # Install the software and dependencies
 
 **Packages for Gazelle:**

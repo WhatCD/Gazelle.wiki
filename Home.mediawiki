@@ -5,4 +5,4 @@ Welcome to the Gazelle wiki!
 * [[Gazelle installation on Ubuntu 14.04]]
 * [[JSON API Documentation]]
 * [[Gazelle Sitebots]]
-* [[Gazelle development using Vagrant]]
+* [[Gazelle installation using Vagrant]]

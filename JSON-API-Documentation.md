@@ -1,6 +1,36 @@
 The JSON API provides an easily parseable interface to What.CD. The API comes standard in public Gazelle and works out of the box. Below is the list of information available, then arguments that can be passed to it, and the format of the results. 
 
-You must be logged in to use the API, this is done by sending a POST request to `http://what.cd/login.php` with `username` and `password` and storing a cookie to be used to access the rest of the API. 
+You must be logged in to use the API, this is done by sending a POST request to `http://what.cd/login.php` with `username` and `password` and storing a cookie to be used to access the rest of the API.<br><br>
+
+
+##### Table of Contents
+
+* [Unofficial projects that utilize the API](#unofficial-projects-that-utilize-the-api)
+  - [Outline](#outline)
+* [Index](#index)
+* [User Profile](#user-profile)
+* [Messages](#messages)
+  - [Inbox](#inbox)
+  - [Conversation](#conversation)
+* [Top 10](#top-10)
+* [User Search](#user-search)
+* [Requests Search](#requests-search)
+* [Torrent Search](#torrent-search)
+* [Bookmarks](#bookmarks)
+* [Subscriptions](#subscriptions)
+* [Forums](#forums)
+  - [Category View](#category-view)
+  - [Forum View](#forum-view)
+  - [Thread View](#thread-view)
+* [Artist](#artist)
+* [Torrent](#torrent)
+* [Torrent Group](#torrent-group)
+* [Request](#request)
+* [Collages](#collages)
+* [Notifications](#notifications)
+* [Similar Artists](#similar-artists)
+* [Announcements](#announcements)
+
 
 ## Unofficial projects that utilize the API
 - Python - https://github.com/cohena/pygazelle

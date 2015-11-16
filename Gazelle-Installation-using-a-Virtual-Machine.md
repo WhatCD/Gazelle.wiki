@@ -187,6 +187,7 @@ Compiling kernels is a huge topic. [Read this chapter of the Gentoo handbook for
 I'm going to be lazy and just use the genkernel package. If you want to configure and optimise the kernel yourself, [see here](http://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=7).
 
 **Using genkernel:**
+
     emerge genkernel
     genkernel all
 

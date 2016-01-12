@@ -246,7 +246,7 @@ If the request is invalid, or a problem occurs, the `status` will be `failure`. 
     
 `type` - one of: torrents, tags, users (default: torrents)
     
-`limit` - one of 10, 25, 100 (default: 25)
+`limit` - one of 10, 100, 250 (default: 10)
 
 **Response format:**
 

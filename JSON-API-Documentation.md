@@ -936,6 +936,8 @@ If no arguments are specified then the most recent requests are shown.
 
 `artistname` - Artist's Name
 
+`artistreleases` - if set, only include groups where the artist is the main artist.
+
 **Response format:**
 
     {

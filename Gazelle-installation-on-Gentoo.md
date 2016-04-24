@@ -81,9 +81,9 @@ Don't forget the root password you set!
 We're going to need the files shipped in Gazelle to continue, so let's start by cloning the Gazelle repository into the web server's root.
 
     rm -rf /var/www/localhost
-    git clone git://git.what.cd/gazelle /var/www/localhost
+    git clone http://github.com/WhatCD/Gazelle.git /var/www/localhost
 
-## Initialising the database ##
+## Initializing the database ##
 
     mysql -p < /var/www/localhost/gazelle.sql
 
@@ -100,7 +100,7 @@ Execute
     mkdir -p /var/data/sphinx
     ln -s /var/www/localhost/sphinx.conf /etc/sphinx/sphinx.conf
 
-## Initialise sphinx ##
+## Initialize sphinx ##
 
     indexer -c /etc/sphinx/sphinx.conf --all
 

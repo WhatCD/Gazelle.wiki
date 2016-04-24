@@ -31,8 +31,8 @@ Time to make some coffee.
 ###Make sure services start on boot: ###
 
     rc-update add nginx default
-    rc-update php-fpm default
-    rc-update mysql default
+    rc-update add php-fpm default
+    rc-update add mysql default
 
 ### Configure nginx
 

@@ -22,7 +22,8 @@ Make sure you execute the following commands:
 
 Execute the following command:
 
-    emerge nginx php dev-vcs/git memcached pecl-memcache mysql app-misc/sphinx
+    emerge nginx php dev-vcs/git memcached pecl-memcache mysql
+    EXTRA_ECONF="--with-mysql" emerge app-misc/sphinx
 
 Time to make some coffee.
 

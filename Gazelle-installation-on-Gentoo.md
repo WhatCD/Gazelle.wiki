@@ -15,6 +15,7 @@ Make sure you execute the following commands:
 
     echo "dev-lang/php fpm" >> /etc/portage/package.use
     echo "app-admin/eselect-php fpm" >> /etc/portage/package.use
+    echo ">=app-eselect/eselect-php-0.9.1 fpm" >> /etc/portage/package.use
     echo 'PHP_TARGETS="php5-5"' >> /etc/portage/make.conf
 
 ## Installing ##

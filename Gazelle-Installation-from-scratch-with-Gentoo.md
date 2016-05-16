@@ -266,7 +266,9 @@ You can run this command to update the whole system:
 
     emerge -uDNav @world
 
-# Installing Gazelle dependencies #
+These coding standards apply to legacy (PHP) Gazelle. For the new project, see https://github.com/meteor-gazelle/.
+
+# Installing Gazelle dependencies
 
 We're going to first install a few things on our base system:
 
@@ -275,29 +277,31 @@ We're going to first install a few things on our base system:
 * php
 * memcache
 
-## Configuring pre-install flags ##
+## Configuring pre-install flags
 
 Make sure you execute the following commands:
 
     echo "dev-lang/php fpm" >> /etc/portage/package.use
     echo "app-admin/eselect-php fpm" >> /etc/portage/package.use
-    echo "PHP_TARGETS="php5-5" >> /etc/portage/make.conf
+    echo ">=app-eselect/eselect-php-0.9.1 fpm" >> /etc/portage/package.use
+    echo 'PHP_TARGETS="php5-5"' >> /etc/portage/make.conf
 
-## Installing ##
+## Installing
 
 Execute the following command:
 
-    emerge nginx php git memcached pecl-memcache mysql app-misc/sphinx
+    emerge nginx php dev-vcs/git memcached pecl-memcache mysql
+    EXTRA_ECONF="--with-mysql" emerge app-misc/sphinx
 
 Time to make some coffee.
 
-## Post-install configuration ##
+## Post-install configuration:
 
-###Make sure services start on boot: ###
+###Make sure services start on boot:
 
     rc-update add nginx default
-    rc-update php-fpm default
-    rc-update mysql default
+    rc-update add php-fpm default
+    rc-update add mysql default
 
 ### Configure nginx
 
@@ -323,7 +327,7 @@ Make sure the `server` section looks like this:
 
 So remove the `listen 127.0.0.1;` line and add the `location` section and `index` line.
 
-### Configure PHP ### 
+### Configure PHP 
 
     nano -w /etc/php/fpm-php*/php.ini
 
@@ -332,7 +336,7 @@ So remove the `listen 127.0.0.1;` line and add the `location` section and `index
 
 Change the same settings in `/etc/php/cli-php*/php.ini`
 
-### Configuring MySQL ###
+### Configuring MySQL
 
 Run 
 
@@ -340,19 +344,19 @@ Run
 
 Don't forget the root password you set!
 
-# Setting up Gazelle #
+# Setting up Gazelle 
 
-## Cloning the Gazelle repository ##
+## Cloning the Gazelle repository
 We're going to need the files shipped in Gazelle to continue, so let's start by cloning the Gazelle repository into the web server's root.
 
     rm -rf /var/www/localhost
-    git clone git://git.what.cd/gazelle /var/www/localhost
+    git clone http://github.com/WhatCD/Gazelle.git /var/www/localhost
 
-## Initialising the database ##
+## Initializing the database
 
     mysql -p < /var/www/localhost/gazelle.sql
 
-## Set up sphinx.conf ##
+## Set up sphinx.conf 
 
     nano -w /var/www/localhost/sphinx.conf
 
@@ -365,18 +369,18 @@ Execute
     mkdir -p /var/data/sphinx
     ln -s /var/www/localhost/sphinx.conf /etc/sphinx/sphinx.conf
 
-## Initialise sphinx ##
+## Initialize sphinx
 
     indexer -c /etc/sphinx/sphinx.conf --all
 
-## Configuring Gazelle ##
+## Configuring Gazelle
 
-### Copy the configuration template ### 
+### Copy the configuration template
 Run 
 
     cp /var/www/localhost/classes/config.{template,php}
 
-### Edit the configuration file ###
+### Edit the configuration file 
 
 Set the following variables according to the instructions:
 
@@ -396,12 +400,12 @@ Set the following variables according to the instructions:
 14. `TRACKER_PORT` Set this to `34000`
 15. `TRACKER_SECRET` Set this to a 32 character string. An easy way to get a 32 character string is to take the MD5 hash of something complicated. 
 
-### Start memcached ###
+### Start memcached
 You need to do this again if you reboot the machine.
 
     memcached -d -m 64 -s /var/run/memcached.sock -a 0777 -t16 -C -u root
 
-### Set up cron jobs ###
+### Set up cron jobs
 
     crontab -e
 
@@ -412,34 +416,35 @@ Set the following as contents for the file:
     *           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta
     5           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all
 
-## Installing Ocelot ##
+## Installing Ocelot
 While not necessary for most development purposes, I'm going to install Ocelot now. 
 
-### Install dependencies ###
+### Install dependencies
 
     emerge boost mysql++ libev
 
-### Unpack Ocelot ###
+### Unpack Ocelot
 
-    tar zxf ocelot* && cd ocelot*
+    tar jxf ocelot* && cd ocelot*
 
-### Configuring Ocelot ###
+### Configuring Ocelot
 
-#### Copy the configuration template ####
+#### Copy the configuration template
     
     cp config.cpp{.template,}
 
-#### Change Ocelot settings ####
+#### Change Ocelot settings
     
     nano -w config.cpp
 
 Change the `mysql_username`, `mysql_password`, and `site_password` variables to the right values. 
 
-### Compile ###
+### Compile 
+
     ./configure
     make 
 
-### Run ###
+### Run
 Switch to an alternative terminal (Alt + F2) (you may also use screen), log in,
 and run
 

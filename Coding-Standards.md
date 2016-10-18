@@ -311,7 +311,7 @@ The following 3 code samples demonstrate what the Model View design should look 
 ## EXAMPLES
 ### PHP examples
 
-	if ($Foo >= 0) {
+	if ($Foo > 0) {
 		$SomeString = "this is a string $DiffString with more text";
 	} elseif ($Foo == 0) {
 		// other things happen

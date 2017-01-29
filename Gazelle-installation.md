@@ -2,6 +2,6 @@ There is a number of ways to setup Gazelle to test, develop or use to run a trac
 
 * [A virtual machine installation](http://github.com/WhatCD/Gazelle/wiki/Gazelle-Installation-using-a-Virtual-Machine)
 * [A Vagrant installation](http://github.com/WhatCD/Gazelle/wiki/Gazelle-Installation-using-Vagrant)
-* [Gentoo](http://github.com/WhatCD/Gazelle/wiki/Gazelle-Installation-on-Gentoo) (this is OS that is used on What.CD)
+* [Gentoo](http://github.com/WhatCD/Gazelle/wiki/Gazelle-Installation-from-scratch-with-Gentoo) (this is OS that is used on What.CD)
 * [Ubuntu 12.04](http://github.com/WhatCD/Gazelle/wiki/Gazelle-Installation-on-Ubuntu-12.04)
 * [Ubuntu 14.04](http://github.com/WhatCD/Gazelle/wiki/Gazelle-Installation-on-Ubuntu-14.04)

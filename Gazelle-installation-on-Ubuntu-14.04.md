@@ -66,7 +66,7 @@ Restart Nginx:
 
     sudo service nginx restart
 
-###Configure Gazelle###
+### Configure Gazelle
 
 **Get Gazelle:**
 
@@ -89,7 +89,7 @@ Note: Fill in everything minus IRC otherwise browsers will show a blank white pa
 
 Change site details and ports and fill in the encryption keys. (Named constant 'ENCKEY' must be 32 characters long.)
 
-###Configure Sphinx###
+### Configure Sphinx
 
     sudo cp /var/www/sphinx.conf /etc/sphinxsearch/
     sudo nano /etc/sphinxsearch/sphinx.conf
@@ -99,7 +99,7 @@ Change site details and ports and fill in the encryption keys. (Named constant '
 
 Note: Make sure you update the MySQL details in sphinx.conf
 
-###Configure Ocelot###
+### Configure Ocelot
 
 **Get Ocelot**
 
@@ -118,7 +118,7 @@ Note: Edit MySQL details accordingly in config.cpp and change the port to 2710 i
     make
     sudo make install
 
-###Create cron job for Gazelle jobs###
+### Create cron job for Gazelle jobs
 
     mkdir ~/logs
     sudo crontab -e
@@ -134,7 +134,7 @@ Copy and paste the following:
 
 Note: Make sure you change KEY to the schedule key you used in config.php.
 
-###Starting Gazelle processes at startup###
+### Starting Gazelle processes at startup
 
 **Memcached**
 
@@ -219,7 +219,7 @@ To leave the screen, press `Ctrl+A+D`.
 
 To re-enter the screen, type `screen -r`.
 
-###PHP Settings###
+### PHP Settings
 
 **Enable short open tags**
 

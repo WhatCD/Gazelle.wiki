@@ -58,13 +58,13 @@ After booting it will drop you into this shell:
 
 Let's get started! We'll be doing a quick and dirty installation, skipping most of the configuration specifics. 
 
-##Step 1. Networking ##
+## Step 1. Networking ##
 Should mostly be fine out of the box. Try `ping -c 1 google.com`. If it works, great! If not, see the [Networking chapter of the install guide](http://www.gentoo.org/doc/en/handbook/handbook-amd64.xml?part=1&chap=3).
 
 ## Step 2. Disk layout ##
 I'm going to be lazy, and will be just using one swap partition plus one big partition the size of the complete disk: 
 
-### Step 2 a. Creatign partitions ###
+### Step 2 a. Creating partitions ###
 Type the following commands:
 
 `fdisk /dev/sda`
@@ -92,7 +92,7 @@ Finally, commit the layout to disk using the `w` command.
     <enter>
     w
 
-###Step 2 b. Creating file systems ###
+### Step 2 b. Creating file systems ###
 Type the following commands in the shell:
 
     mkfs.ext4 /dev/sda2
@@ -193,7 +193,7 @@ I'm going to be lazy and just use the genkernel package. If you want to configur
 
 ### Configuring your system ###
 
-#### Creating `/etc/fstab`####
+#### Creating `/etc/fstab` ####
 
     nano -w /etc/fstab
 
@@ -250,8 +250,8 @@ Run the following command:
 Run the following commands:
 
     emerge grub:2
-    grub2-install /dev/sda
-    grub2-mkconfig -o /boot/grub/grub.cfg
+    grub-install /dev/sda
+    grub-mkconfig -o /boot/grub/grub.cfg
    
 
 ### Reboot ###
@@ -284,7 +284,7 @@ Make sure you execute the following commands:
     echo "dev-lang/php fpm" >> /etc/portage/package.use
     echo "app-admin/eselect-php fpm" >> /etc/portage/package.use
     echo ">=app-eselect/eselect-php-0.9.1 fpm" >> /etc/portage/package.use
-    echo 'PHP_TARGETS="php5-5"' >> /etc/portage/make.conf
+    echo 'PHP_TARGETS="php5-6"' >> /etc/portage/make.conf
 
 ## Installing
 
@@ -297,7 +297,7 @@ Time to make some coffee.
 
 ## Post-install configuration:
 
-###Make sure services start on boot:
+### Make sure services start on boot:
 
     rc-update add nginx default
     rc-update add php-fpm default
@@ -353,6 +353,7 @@ We're going to need the files shipped in Gazelle to continue, so let's start by 
     git clone http://github.com/WhatCD/Gazelle.git /var/www/localhost
 
 ## Initializing the database
+If you haven't done so already, go ahead and start the mysql service. (You can also `reboot`.)
 
     mysql -p < /var/www/localhost/gazelle.sql
 
@@ -362,7 +363,9 @@ We're going to need the files shipped in Gazelle to continue, so let's start by 
 
 Fill in the `sql_user` and `sql_pass` variables. The user can be root.
 
-Make sure you set `sql_sock` to `/var/run/mysqld/mysqld.sock`.
+Verify that `sql_sock` is set to `/var/run/mysqld/mysqld.sock`.
+
+On the second to last line of the file, comment out the line containing `compat_sphinxql_magics = 0`.
 
 Execute 
 
@@ -415,6 +418,8 @@ Set the following as contents for the file:
     10,25,40,55 *  *   *    *       /usr/bin/php /var/www/localhost/peerupdate.php SCHEDULE_KEY >> /root/peerupdate.log
     *           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate delta
     5           *  *   *    *       /usr/bin/indexer -c /etc/sphinx/sphinx.conf --rotate --all
+
+Remember to include the `SCHEDULE_KEY` that you set in the Gazelle configuration file.
 
 ## Installing Ocelot
 While not necessary for most development purposes, I'm going to install Ocelot now. 

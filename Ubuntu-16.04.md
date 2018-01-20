@@ -22,11 +22,13 @@ Create link for TCMalloc library file
 
     sudo ln -s /usr/lib/libtcmalloc_minimal.so.4 /usr/lib/libtcmalloc.so
 
-Note: Read more about TCMalloc here: http://goog-perftools.sourceforge.net/doc/tcmalloc.html
+ Note: Read more about TCMalloc here: http://goog-perftools.sourceforge.net/doc/tcmalloc.html
 
-Install Boost libraries:
+**Install Boost libraries:**
 
-Note: Grab latest version from http://sourceforge.net/projects/boost/files/boost/
+ Note: Grab latest version from http://sourceforge.net/projects/boost/files/boost/
+
+ Note: You need download and locate the boost_VERSION.tar.gz locally on your disk
 
     tar -zxf boost_VERSION.tar.gz
     cd boost_VERSION

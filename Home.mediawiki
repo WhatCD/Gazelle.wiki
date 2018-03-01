@@ -3,6 +3,7 @@ Welcome to the Gazelle wiki!
 * [[Coding Standards]]
 * [[Gazelle installation from scratch with Gentoo|Gazelle installation on Gentoo (including setup)]]
 * [[Gazelle installation on Ubuntu 14.04]]
+* [[gazelle on ubuntu 17.10]]
 * [[JSON API Documentation]]
 * [[Gazelle Sitebots]]
 * [[Gazelle installation using Vagrant]]

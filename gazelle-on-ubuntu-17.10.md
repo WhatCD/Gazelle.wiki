@@ -3,9 +3,9 @@
 
 then:
 
-sudo apt-get install python-software-properties software-properties-common
-sudo apt-add-repository ppa:ondrej/php
-sudo apt-get update
+    sudo apt-get install python-software-properties software-properties-common
+    sudo apt-add-repository ppa:ondrej/php
+    sudo apt-get update
 
 
     sudo apt-get install mysql-server mysql-client libmysql++-dev libmysqld-dev \

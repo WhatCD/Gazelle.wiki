@@ -211,3 +211,5 @@ To leave the screen, press `Ctrl+A+D`.
 To re-enter the screen, type `screen -r`.
 
 at this point im getting the white page error, maybe because i havent done the php config file correctly but im giving up on this for now i hope this helps.
+
+**TO FIX BLANK PAGE PLEASE DON'T FORGET TO CONFIG IRC STUFF**
